@@ -15,7 +15,7 @@ import { Skeleton } from "~/shared/ui/skeleton";
 import { DeleteModal } from "~/widgets/delete-modal";
 import Spinner from "~/widgets/spinner";
 
-import CatalogView from "./feed-view";
+import FeedView from "./feed-view";
 import PickView from "./pick-view";
 
 export default function Dashboard() {
@@ -147,7 +147,7 @@ export default function Dashboard() {
         )}
       </div>
       <Separator />
-      <CatalogView />
+      <FeedView />
       <Separator />
       <PickView />
     </div>
