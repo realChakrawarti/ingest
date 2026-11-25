@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 
-import { Accordion as AccordionPrimitive } from "radix-ui";
+import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 
 import { cn } from "~/shared/utils/tailwind-merge";
 
@@ -32,7 +32,7 @@ const AccordionTrigger = ({
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline text-left [&[data-state=open]>svg]:rotate-180",
+        "flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline text-left [&[data-panel-open]>svg]:rotate-180",
         className
       )}
       {...props}
@@ -42,22 +42,29 @@ const AccordionTrigger = ({
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 );
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
+AccordionTrigger.displayName = "AccordionTrigger";
 
 const AccordionContent = ({
   ref,
   className,
   children,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) => (
-  <AccordionPrimitive.Content
+}: React.ComponentProps<typeof AccordionPrimitive.Panel>) => (
+  <AccordionPrimitive.Panel
     ref={ref}
-    className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
+    className="overflow-hidden text-sm"
     {...props}
   >
-    <div className={cn("pb-4 pt-0", className)}>{children}</div>
-  </AccordionPrimitive.Content>
+    <div
+      className={cn(
+        "h-(--accordion-panel-height) pb-4 pt-0 transition-[height] data-ending-style:h-0 data-starting-style:h-0",
+        className
+      )}
+    >
+      {children}
+    </div>
+  </AccordionPrimitive.Panel>
 );
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+AccordionContent.displayName = "AccordionContent";
 
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

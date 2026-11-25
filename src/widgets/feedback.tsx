@@ -9,7 +9,7 @@ import {
   PlusCircle,
 } from "lucide-react";
 
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import fetchApi from "~/shared/lib/api/fetch";
 import { Button } from "~/shared/ui/button";
@@ -116,19 +116,21 @@ ${feedback}
   return (
     <section>
       <Dialog>
-        <DialogTrigger asChild>
-          <Button
-            aria-label="Open feedback modal"
-            variant="ghost"
-            className={cn(
-              "w-full justify-start px-2",
-              "hover:bg-primary/5 hover:text-primary/80"
-            )}
-          >
-            <MailQuestion className="mr-2 h-4 w-4" />
-            <p className="tracking-wide">Feedback</p>
-          </Button>
-        </DialogTrigger>
+        <DialogTrigger
+          render={
+            <Button
+              aria-label="Open feedback modal"
+              variant="ghost"
+              className={cn(
+                "w-full justify-start px-2",
+                "hover:bg-primary/5 hover:text-primary/80"
+              )}
+            >
+              <MailQuestion className="mr-2 h-4 w-4" />
+              <p className="tracking-wide">Feedback</p>
+            </Button>
+          }
+        />
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Provide Feedback</DialogTitle>
@@ -173,8 +175,19 @@ ${feedback}
               <Label htmlFor="type">Type of Feedback</Label>
               <Select
                 value={feedbackData.type}
-                onValueChange={(value: FeedbackType) =>
-                  setFeedbackData({ ...feedbackData, type: value })
+                items={(Object.keys(feedbackTypes) as FeedbackType[]).map(
+                  (type) => ({
+                    value: type,
+                    label: (
+                      <span className="flex items-center">
+                        {feedbackTypes[type]}
+                        {type}
+                      </span>
+                    ),
+                  })
+                )}
+                onValueChange={(value: FeedbackType | null) =>
+                  value && setFeedbackData({ ...feedbackData, type: value })
                 }
               >
                 <SelectTrigger>

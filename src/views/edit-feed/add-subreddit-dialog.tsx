@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { Check, Loader2, Search } from "lucide-react";
 
 import { SiReddit } from "@icons-pack/react-simple-icons";
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 import useSWR, { type KeyedMutator } from "swr";
 
 import type { ZFeedByID, ZFeedSubreddit } from "~/entities/feeds/models";
@@ -130,14 +130,16 @@ export default function AddSubredditDialog({
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={handleDialogClose}>
-      <DialogTrigger asChild>
-        <Button aria-label="Add subreddit">
-          <span className="flex items-center gap-1">
-            <SiReddit className="size-8" />
-            <p className="hidden md:inline-block">Subreddit</p>
-          </span>
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button aria-label="Add subreddit">
+            <span className="flex items-center gap-1">
+              <SiReddit className="size-8" />
+              <p className="hidden md:inline-block">Subreddit</p>
+            </span>
+          </Button>
+        }
+      />
       <DialogContent className="flex max-h-[80vh] flex-col overflow-hidden px-3 py-6 sm:max-w-150">
         <DialogHeader className="px-3">
           <DialogTitle>Add Subreddit</DialogTitle>

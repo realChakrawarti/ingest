@@ -6,7 +6,7 @@ import {
 } from "react";
 import { Loader2 } from "lucide-react";
 
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import type { ChannelDetails } from "~/entities/youtube/models";
 

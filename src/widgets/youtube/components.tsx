@@ -10,7 +10,7 @@ import {
 
 import { useLiveQuery } from "dexie-react-hooks";
 import Linkify from "linkify-react";
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import type { ZVideoMetadataCompatible } from "~/entities/feeds/models";
 
@@ -91,20 +91,23 @@ function DescriptionSheet({
 }: Pick<ZVideoMetadataCompatible, "videoTitle" | "videoDescription">) {
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <div className="absolute top-2 right-0 cursor-pointer group-hover/player:block md:hidden">
-          <OverlayTip
-            className="group/description flex place-items-center gap-1 rounded-l-md px-1.25 py-2"
-            id="description"
-            aria-label="Show video information overlay"
-          >
-            <div className="hidden text-xs group-hover/description:block">
-              Description
-            </div>
-            <InfoIcon className="size-4 grow" />
-          </OverlayTip>
-        </div>
-      </SheetTrigger>
+      <SheetTrigger
+        nativeButton={false}
+        render={
+          <div className="absolute top-2 right-0 cursor-pointer group-hover/player:block md:hidden">
+            <OverlayTip
+              className="group/description flex place-items-center gap-1 rounded-l-md px-1.25 py-2"
+              id="description"
+              aria-label="Show video information overlay"
+            >
+              <div className="hidden text-xs group-hover/description:block">
+                Description
+              </div>
+              <InfoIcon className="size-4 grow" />
+            </OverlayTip>
+          </div>
+        }
+      />
       <SheetContent className="w-full overflow-y-auto md:max-w-112.5">
         <SheetHeader className="text-left">
           <SheetTitle>{videoTitle}</SheetTitle>

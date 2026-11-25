@@ -96,26 +96,24 @@ export default function PostDetailSheet({
             </div>
             <p className="text-foreground mt-2">{post.postTitle}</p>
           </SheetTitle>
-          <SheetDescription asChild>
-            <div>
-              <div className="text-muted-foreground mt-2 flex items-center gap-2">
-                <User className="size-4" />
-                <span>
-                  <OutLink href={`https://www.reddit.com/u/${post.postAuthor}`}>
-                    u/{post.postAuthor}
-                  </OutLink>
-                </span>
-              </div>
-              {post.postDomain !== `self.${post.subreddit}` &&
-                post.postDomain !== "i.redd.it" && (
-                  <div className="mt-2 flex items-center gap-2">
-                    <ExternalLink className="size-4" />
-                    <OutLink href={post.postUrl}>
-                      <span>{post.postDomain}</span>
-                    </OutLink>
-                  </div>
-                )}
+          <SheetDescription render={<div />}>
+            <div className="text-muted-foreground mt-2 flex items-center gap-2">
+              <User className="size-4" />
+              <span>
+                <OutLink href={`https://www.reddit.com/u/${post.postAuthor}`}>
+                  u/{post.postAuthor}
+                </OutLink>
+              </span>
             </div>
+            {post.postDomain !== `self.${post.subreddit}` &&
+              post.postDomain !== "i.redd.it" && (
+                <div className="mt-2 flex items-center gap-2">
+                  <ExternalLink className="size-4" />
+                  <OutLink href={post.postUrl}>
+                    <span>{post.postDomain}</span>
+                  </OutLink>
+                </div>
+              )}
           </SheetDescription>
         </SheetHeader>
         <div className="my-4">

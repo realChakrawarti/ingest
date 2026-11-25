@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MoreVerticalIcon, Trash2 } from "lucide-react";
 
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 
@@ -94,12 +94,14 @@ export default function Dashboard() {
             </p>
             <div className="relative">
               <Popover open={dropdownOpen} onOpenChange={setDropdownOpen}>
-                <PopoverTrigger asChild>
-                  <Button variant="ghost" size="icon" className="size-6">
-                    <MoreVerticalIcon className="h-6 w-6" />
-                    <span className="sr-only">Open menu</span>
-                  </Button>
-                </PopoverTrigger>
+                <PopoverTrigger
+                  render={
+                    <Button variant="ghost" size="icon" className="size-6">
+                      <MoreVerticalIcon className="h-6 w-6" />
+                      <span className="sr-only">Open menu</span>
+                    </Button>
+                  }
+                />
                 <PopoverContent
                   side="top"
                   align="end"

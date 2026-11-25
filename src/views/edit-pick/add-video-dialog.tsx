@@ -1,6 +1,6 @@
 import { type ChangeEvent, useState } from "react";
 
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import type { ZYouTubeVideoMetadata } from "~/entities/youtube/models";
 
@@ -96,9 +96,7 @@ export default function AddVideoDialog({
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button>Add video</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button>Add video</Button>} />
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Paste YouTube video link</DialogTitle>

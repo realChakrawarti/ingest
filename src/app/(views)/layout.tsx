@@ -8,7 +8,7 @@ import * as Sentry from "@sentry/nextjs";
 
 import appConfig from "~/shared/app-config";
 import { fontHilmar, fontOutfit } from "~/shared/lib/fonts";
-import { Toaster } from "~/shared/ui/sonner";
+import { Toaster } from "~/shared/ui/toast";
 
 import AppSidebar from "~/widgets/app-sidebar";
 import Header from "~/widgets/header";
@@ -61,12 +61,7 @@ export default function RootLayout({
               {children}
             </main>
           </div>
-          <Toaster
-            duration={Infinity}
-            closeButton
-            visibleToasts={1}
-            position="bottom-center"
-          />
+          <Toaster />
         </Providers>
       </body>
       {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (

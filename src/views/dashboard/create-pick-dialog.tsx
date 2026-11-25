@@ -3,7 +3,7 @@ import type { KeyedMutator } from "swr";
 import { type ChangeEvent, type SubmitEvent, useState } from "react";
 import { Loader2, PlusIcon } from "lucide-react";
 
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 import useSWRMutation from "swr/mutation";
 
 import { useConfetti } from "~/shared/hooks/use-confetti";
@@ -74,14 +74,16 @@ export default function CreatePickDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button disabled={disabled}>
-          <span className="flex items-center gap-1">
-            <PlusIcon size={24} />
-            Pick
-          </span>
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button disabled={disabled}>
+            <span className="flex items-center gap-1">
+              <PlusIcon size={24} />
+              Pick
+            </span>
+          </Button>
+        }
+      />
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add pick</DialogTitle>
@@ -140,7 +142,7 @@ export default function CreatePickDialog({
 
                   return handleOnChange(fakeEvent);
                 }}
-                className="data-[state=unchecked]:bg-input data-[state=checked]:bg-[#A81434]"
+                className="data-unchecked:bg-input data-checked:bg-[#A81434]"
               />
             </div>
           </div>

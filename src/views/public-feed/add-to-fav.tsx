@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { StarIcon } from "lucide-react";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import { indexedDB } from "~/shared/lib/api/dexie";
 import { Button } from "~/shared/ui/button";

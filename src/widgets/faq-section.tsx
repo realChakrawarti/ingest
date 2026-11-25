@@ -63,9 +63,10 @@ const faqs: FAQItem[] = [
 export default function FAQSection() {
   return (
     <Sheet>
-      <SheetTrigger className="absolute top-2 right-2 z-50" asChild>
-        <Button variant="outline">FAQ</Button>
-      </SheetTrigger>
+      <SheetTrigger
+        className="absolute top-2 right-2 z-50"
+        render={<Button variant="outline">FAQ</Button>}
+      />
       <SheetContent className="w-full space-y-2 overflow-y-auto md:max-w-[450px]">
         <SheetHeader className="text-left">
           <SheetTitle>Frequently Asked Questions</SheetTitle>
@@ -73,12 +74,7 @@ export default function FAQSection() {
             Everything you need to know about organizing your YouTube experience
           </SheetDescription>
         </SheetHeader>
-        <Accordion
-          type="single"
-          collapsible
-          className="w-full"
-          defaultValue="faq-0"
-        >
+        <Accordion className="w-full" defaultValue={["faq-0"]}>
           {faqs.map((faq, idx) => (
             <AccordionItem
               className="transition-colors"

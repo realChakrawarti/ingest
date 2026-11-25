@@ -120,11 +120,11 @@ function FilterVideosPanel() {
     })
   );
 
-  function onDurationChange(value: string) {
+  function onDurationChange(value: string | null) {
     setDuration(value);
   }
 
-  function onWatchedChange(value: string) {
+  function onWatchedChange(value: string | null) {
     setWatched(value);
   }
 
@@ -139,9 +139,8 @@ function FilterVideosPanel() {
       <div className="flex items-center gap-3">
         <ToggleGroup
           id="video-duration"
-          value={watched ?? ""}
-          type="single"
-          onValueChange={onWatchedChange}
+          value={watched ? [watched] : []}
+          onValueChange={(values) => onWatchedChange(values[0] ?? null)}
         >
           <ToggleGroupItem value="all" aria-label="All videos">
             <JustTip label="Watched videos">
@@ -159,9 +158,8 @@ function FilterVideosPanel() {
       <div className="flex items-center gap-3">
         <ToggleGroup
           id="video-duration"
-          value={duration ?? ""}
-          type="single"
-          onValueChange={onDurationChange}
+          value={duration ? [duration] : []}
+          onValueChange={(values) => onDurationChange(values[0] ?? null)}
         >
           <ToggleGroupItem value="short" aria-label="Under 4 minutes">
             <JustTip label="Under 4 minutes">

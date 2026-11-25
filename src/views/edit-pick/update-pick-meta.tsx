@@ -4,7 +4,7 @@ import type { ChangeEvent, SubmitEvent } from "react";
 import { useState } from "react";
 import { Edit, Loader2 } from "lucide-react";
 
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 import useSWRMutation from "swr/mutation";
 
 import type { ZPickByID } from "~/entities/picks/models";
@@ -93,11 +93,13 @@ export default function UpdatePickMeta({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button>
-          <Edit />
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button>
+            <Edit />
+          </Button>
+        }
+      />
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Update Pick</DialogTitle>
@@ -169,7 +171,7 @@ export default function UpdatePickMeta({
 
                   return handleOnChange(fakeEvent);
                 }}
-                className="data-[state=unchecked]:bg-input data-[state=checked]:bg-[#A81434]"
+                className="data-unchecked:bg-input data-checked:bg-[#A81434]"
               />
             </div>
           </div>

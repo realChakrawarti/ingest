@@ -42,18 +42,21 @@ export default function VideoCard({ video, removeVideo }: VideoCardProps) {
           <img className="rounded-md" src={videoThumbnail} alt={videoTitle} />
         </div>
         <Popover>
-          <PopoverTrigger asChild>
-            <div className="relative">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute top-3 right-0 h-6 w-6"
-              >
-                <MoreVerticalIcon className="h-6 w-6" />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </div>
-          </PopoverTrigger>
+          <PopoverTrigger
+            nativeButton={false}
+            render={
+              <div className="relative">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute top-3 right-0 h-6 w-6"
+                >
+                  <MoreVerticalIcon className="h-6 w-6" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </div>
+            }
+          />
           <PopoverContent
             side="top"
             align="end"
