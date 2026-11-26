@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { MoreVerticalIcon, Trash2 } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 
@@ -11,28 +10,23 @@ import { Button } from "~/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "~/shared/ui/popover";
 import { Separator } from "~/shared/ui/separator";
 import { Skeleton } from "~/shared/ui/skeleton";
+import { toast } from "~/shared/ui/toast";
 
 import { DeleteModal } from "~/widgets/delete-modal";
-import Spinner from "~/widgets/spinner";
+import { initialUserSettings } from "~/widgets/user-settings";
 
 import FeedView from "./feed-view";
 import PickView from "./pick-view";
 
 export default function Dashboard() {
-  const {
-    data,
-    trigger: generateSyncId,
-    isMutating: isGenerating,
-  } = useSWRMutation("/users/sync", (url) => fetchApi(url, { method: "POST" }));
-
-  const {
-    data: userSyncID,
-    isLoading,
-    mutate: revalidateSyncId,
-  } = useSWR("/users/sync", (url) => fetchApi(url), {
-    errorRetryCount: 0,
-    revalidateOnFocus: false,
-  });
+  const { data: userSyncID, isLoading } = useSWR(
+    "/users/sync",
+    (url) => fetchApi(url),
+    {
+      errorRetryCount: 0,
+      revalidateOnFocus: false,
+    }
+  );
 
   const { isMutating: isDeleting, trigger: deleteSyncId } = useSWRMutation(
     "/users/sync",
@@ -46,22 +40,14 @@ export default function Dashboard() {
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
 
-  const { setLocalUserSettingsField } = useLocalUserSettings(null);
+  const { setLocalUserSettingsField } =
+    useLocalUserSettings(initialUserSettings);
 
   useEffect(() => {
     if (userSyncID?.data?.syncId) {
       setLocalUserSettingsField("syncId", userSyncID.data.syncId);
     }
   }, [userSyncID, setLocalUserSettingsField]);
-
-  async function createSyncID() {
-    await generateSyncId();
-    revalidateSyncId();
-
-    if (data?.success) {
-      toast("Created SyncID successfully.");
-    }
-  }
 
   async function handleDelete(syncId: string) {
     await deleteSyncId(
@@ -134,18 +120,6 @@ export default function Dashboard() {
               onDelete={() => handleDelete(userSyncID.data.syncId)}
             />
           </div>
-        )}
-        {!userSyncID?.data?.syncId && !isLoading && (
-          <Button onClick={createSyncID} className="mx-3" variant="outline">
-            {isGenerating ? (
-              <span className="flex items-center gap-2">
-                Creating SyncID
-                <Spinner className="size-4" />
-              </span>
-            ) : (
-              "Create SyncID"
-            )}
-          </Button>
         )}
       </div>
       <Separator />

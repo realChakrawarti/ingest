@@ -3,7 +3,6 @@
 import { type PropsWithChildren, useState } from "react";
 import { Check, ChevronsUpDown, Settings } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
 import useSWRMutation from "swr/mutation";
 
 import type { ZUserSettings } from "~/entities/users/models";
@@ -41,6 +40,7 @@ import {
 } from "~/shared/ui/select";
 import { Separator } from "~/shared/ui/separator";
 import { Slider } from "~/shared/ui/slider";
+import { toast } from "~/shared/ui/toast";
 import { ToggleGroup, ToggleGroupItem } from "~/shared/ui/toggle-group";
 import { cn } from "~/shared/utils/tailwind-merge";
 import { getTimeDifference } from "~/shared/utils/time-diff";
@@ -48,7 +48,7 @@ import { getTimeDifference } from "~/shared/utils/time-diff";
 import { OutLink } from "./out-link";
 import Spinner from "./spinner";
 
-const initialSettings: ZUserSettings = {
+export const initialUserSettings: ZUserSettings = {
   historyDays: 15,
   playbackRate: 1,
   syncId: "",
@@ -70,7 +70,7 @@ function FormElementContainer({ children }: PropsWithChildren) {
 
 export function UserSettings() {
   const { localUserSettings, setLocalUserSettings } =
-    useLocalUserSettings(initialSettings);
+    useLocalUserSettings(initialUserSettings);
 
   const {
     data: remoteUserSettings,
@@ -97,7 +97,7 @@ export function UserSettings() {
       return JSON.parse(localSettings);
     }
 
-    return initialSettings;
+    return initialUserSettings;
   });
 
   function handleLocalChange(key: keyof ZUserSettings, value: any) {
@@ -105,7 +105,7 @@ export function UserSettings() {
   }
 
   function resetSettings() {
-    setLocalUserSettings(initialSettings);
+    setLocalUserSettings(initialUserSettings);
     toast("Global settings has been reset.");
     window.location.reload();
   }
