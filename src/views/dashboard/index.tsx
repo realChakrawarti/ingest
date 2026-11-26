@@ -1,127 +1,12 @@
-import { useEffect, useState } from "react";
-import { MoreVerticalIcon, Trash2 } from "lucide-react";
-
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
-
-import { useLocalUserSettings } from "~/shared/hooks/use-local-user-settings";
-import fetchApi from "~/shared/lib/api/fetch";
-import { Button } from "~/shared/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "~/shared/ui/popover";
 import { Separator } from "~/shared/ui/separator";
-import { Skeleton } from "~/shared/ui/skeleton";
-import { toast } from "~/shared/ui/toast";
-
-import { DeleteModal } from "~/widgets/delete-modal";
-import { initialUserSettings } from "~/widgets/user-settings";
 
 import FeedView from "./feed-view";
 import PickView from "./pick-view";
 
 export default function Dashboard() {
-  const { data: userSyncID, isLoading } = useSWR(
-    "/users/sync",
-    (url) => fetchApi(url),
-    {
-      errorRetryCount: 0,
-      revalidateOnFocus: false,
-    }
-  );
-
-  const { isMutating: isDeleting, trigger: deleteSyncId } = useSWRMutation(
-    "/users/sync",
-    (url, { arg }: { arg: { syncId: string } }) =>
-      fetchApi(url, {
-        body: JSON.stringify({ syncId: arg.syncId }),
-        method: "DELETE",
-      })
-  );
-
-  const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
-  const [dialogOpen, setDialogOpen] = useState<boolean>(false);
-
-  const { setLocalUserSettingsField } =
-    useLocalUserSettings(initialUserSettings);
-
-  useEffect(() => {
-    if (userSyncID?.data?.syncId) {
-      setLocalUserSettingsField("syncId", userSyncID.data.syncId);
-    }
-  }, [userSyncID, setLocalUserSettingsField]);
-
-  async function handleDelete(syncId: string) {
-    await deleteSyncId(
-      { syncId },
-      {
-        optimisticData: { data: { syncId: "" } },
-      }
-    );
-    setLocalUserSettingsField("syncId", "");
-    setDialogOpen(false);
-    toast("SyncID associated with the account has been deleted.");
-  }
-
-  const handleDeleteClick = () => {
-    setDropdownOpen(false); // Close popover first
-    setDialogOpen(true); // Then open dialog
-  };
-
   return (
     <div className="flex flex-col gap-3 first:pt-3 last:pb-3">
-      <div className="flex items-center justify-between">
-        <h1 className="px-3 text-2xl tracking-wide">Dashboard</h1>
-        {isLoading && <Skeleton className="mx-3 h-7 w-40" />}
-        {userSyncID?.data?.syncId && !isLoading && (
-          <div className="relative mx-3 flex items-center gap-2">
-            <p>
-              <span className="text-foreground-muted">
-                {userSyncID.data.syncId}
-              </span>
-            </p>
-            <div className="relative">
-              <Popover open={dropdownOpen} onOpenChange={setDropdownOpen}>
-                <PopoverTrigger
-                  render={
-                    <Button variant="ghost" size="icon" className="size-6">
-                      <MoreVerticalIcon className="h-6 w-6" />
-                      <span className="sr-only">Open menu</span>
-                    </Button>
-                  }
-                />
-                <PopoverContent
-                  side="top"
-                  align="end"
-                  className="w-50 rounded-lg border-none p-1"
-                >
-                  <Button
-                    variant="ghost"
-                    onClick={handleDeleteClick}
-                    className="hover:bg-accent flex w-full cursor-pointer justify-start gap-2 rounded-lg p-2 text-sm"
-                  >
-                    <Trash2 className="mr-2 h-4 w-4 text-red-700 hover:text-red-500" />
-                    Delete SyncID
-                  </Button>
-                </PopoverContent>
-              </Popover>
-            </div>
-
-            <DeleteModal
-              isDeleting={isDeleting}
-              open={dialogOpen}
-              onOpenChange={setDialogOpen}
-              label={
-                <>
-                  This action cannot be undone. This will permanently delete
-                  Sync ID{" "}
-                  <span className="text-primary">{userSyncID.data.syncId}</span>{" "}
-                  from your account?
-                </>
-              }
-              onDelete={() => handleDelete(userSyncID.data.syncId)}
-            />
-          </div>
-        )}
-      </div>
+      <h1 className="px-3 text-2xl tracking-wide">Dashboard</h1>
       <Separator />
       <FeedView />
       <Separator />

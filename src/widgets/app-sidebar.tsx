@@ -6,14 +6,13 @@ import { usePathname } from "next/navigation";
 import {
   Archive,
   BookOpen,
-  ChevronRight,
   Clock8,
   CopyIcon,
-  HeartIcon,
   History,
   HomeIcon,
   LayoutDashboard,
   LogOutIcon,
+  PinIcon,
   PlusIcon,
 } from "lucide-react";
 
@@ -27,11 +26,6 @@ import { useLocalUserSettings } from "~/shared/hooks/use-local-user-settings";
 import { indexedDB } from "~/shared/lib/api/dexie";
 import fetchApi from "~/shared/lib/api/fetch";
 import { Button } from "~/shared/ui/button";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "~/shared/ui/collapsible";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -89,68 +83,52 @@ export default function AppSidebar() {
 
 function LocalGroup() {
   const { setOpenMobile } = useSidebar();
-  const favoriteFeeds =
+  const pinnedFeeds =
     useLiveQuery(() => indexedDB["favorites"].toArray(), []) ?? [];
 
   return (
-    <Collapsible defaultOpen className="group/collapsible">
-      <SidebarGroup>
-        <SidebarGroupLabel
-          className={cn("group/label text-sm", "w-full justify-start px-2")}
-          render={
-            <CollapsibleTrigger
-              className={cn(
-                "data-panel-open:bg-primary/20 dark:data-panel-open:text-white [&[data-panel-open]>svg]:rotate-90"
-              )}
-            >
-              <div className="flex items-center gap-2 text-[#18181B] dark:text-white">
-                <HeartIcon className="mr-2 h-4 w-4" />
-                <p className="tracking-wide">Favorite Feeds</p>
-              </div>
-              <ChevronRight className="ml-auto transition-transform" />
-            </CollapsibleTrigger>
-          }
-        />
-        <CollapsibleContent>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <div className="max-h-50 min-h-auto overflow-y-auto">
-                {favoriteFeeds.map((item) => (
-                  <SidebarMenuItem key={item.id}>
-                    <SidebarMenuSub>
-                      <SidebarMenuSubItem>
-                        <SidebarMenuButton
-                          onClick={() => setOpenMobile(false)}
-                          className={cn(
-                            "px-0",
-                            "data-active:bg-primary/20 dark:data-active:text-white",
-                            "data-open:hover:bg-transparent",
-                            "hover:bg-transparent"
-                          )}
-                          render={
-                            <Link href={`/f/${item.id}`}>
-                              <Button
-                                variant="ghost"
-                                className={cn(
-                                  "w-full justify-start px-2",
-                                  "hover:bg-primary/5 hover:text-primary/80"
-                                )}
-                              >
-                                <p className="tracking-wide">{item.title}</p>
-                              </Button>
-                            </Link>
-                          }
-                        />
-                      </SidebarMenuSubItem>
-                    </SidebarMenuSub>
-                  </SidebarMenuItem>
-                ))}
-              </div>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </CollapsibleContent>
-      </SidebarGroup>
-    </Collapsible>
+    <SidebarGroup>
+      <SidebarGroupLabel className="text-sidebar-foreground gap-2 text-sm">
+        <PinIcon />
+        <p className="tracking-wide">Pinned Feeds</p>
+      </SidebarGroupLabel>
+      <SidebarGroupContent>
+        <SidebarMenu>
+          <div className="max-h-50 min-h-auto overflow-y-auto">
+            {pinnedFeeds.map((item) => (
+              <SidebarMenuItem key={item.id}>
+                <SidebarMenuSub>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuButton
+                      onClick={() => setOpenMobile(false)}
+                      className={cn(
+                        "px-0",
+                        "data-active:bg-primary/20 dark:data-active:text-white",
+                        "data-open:hover:bg-transparent",
+                        "hover:bg-transparent"
+                      )}
+                      render={
+                        <Link href={`/f/${item.id}`}>
+                          <Button
+                            variant="ghost"
+                            className={cn(
+                              "w-full justify-start px-2",
+                              "hover:bg-primary/5 hover:text-primary/80"
+                            )}
+                          >
+                            <p className="tracking-wide">{item.title}</p>
+                          </Button>
+                        </Link>
+                      }
+                    />
+                  </SidebarMenuSubItem>
+                </SidebarMenuSub>
+              </SidebarMenuItem>
+            ))}
+          </div>
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
   );
 }
 
