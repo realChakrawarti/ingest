@@ -116,7 +116,7 @@ export default function AddVideoDialog({
             </Button>
           </div>
           {videoLink.error ? (
-            <p className="text-sm text-[hsl(var(--primary))]">
+            <p className="text-primary text-sm">
               {videoLink.error}
             </p>
           ) : null}

@@ -2,42 +2,42 @@ const blurLayers = [
   {
     zIndex: 1,
     blur: 0.078125,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 37.5%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 0%, oklch(0 0 0) 12.5%, oklch(0 0 0) 25%, oklch(0 0 0 / 0) 37.5%)",
   },
   {
     zIndex: 2,
     blur: 0.15625,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 0) 50%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 12.5%, oklch(0 0 0) 25%, oklch(0 0 0) 37.5%, oklch(0 0 0 / 0) 50%)",
   },
   {
     zIndex: 3,
     blur: 0.3125,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 62.5%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 25%, oklch(0 0 0) 37.5%, oklch(0 0 0) 50%, oklch(0 0 0 / 0) 62.5%)",
   },
   {
     zIndex: 4,
     blur: 0.625,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 0) 75%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 37.5%, oklch(0 0 0) 50%, oklch(0 0 0) 62.5%, oklch(0 0 0 / 0) 75%)",
   },
   {
     zIndex: 5,
     blur: 1.25,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 87.5%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 50%, oklch(0 0 0) 62.5%, oklch(0 0 0) 75%, oklch(0 0 0 / 0) 87.5%)",
   },
   {
     zIndex: 6,
     blur: 2.5,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 62.5%, oklch(0 0 0) 75%, oklch(0 0 0) 87.5%, oklch(0 0 0 / 0) 100%)",
   },
   {
     zIndex: 7,
     blur: 5,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 75%, oklch(0 0 0) 87.5%, oklch(0 0 0) 100%)",
   },
   {
     zIndex: 8,
     blur: 10,
-    mask: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%, rgba(0, 0, 0, 1) 100%)",
+    mask: "linear-gradient(to bottom, oklch(0 0 0 / 0) 87.5%, oklch(0 0 0) 100%, oklch(0 0 0) 100%)",
   },
 ];
 

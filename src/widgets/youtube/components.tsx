@@ -119,7 +119,7 @@ function DescriptionSheet({
             as="pre"
             options={{
               className:
-                "cursor-pointer text-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]/70",
+                "cursor-pointer text-primary hover:text-primary/70",
               rel: "noopener noreferrer external",
               target: "_blank",
             }}

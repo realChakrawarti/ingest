@@ -127,7 +127,7 @@ export default function UpdatePickMeta({
               onChange={handleOnChange}
             />
             {metaError.title ? (
-              <p className="text-sm text-[hsl(var(--primary))]">
+              <p className="text-primary text-sm">
                 {metaError.title}
               </p>
             ) : null}
@@ -142,7 +142,7 @@ export default function UpdatePickMeta({
               onChange={handleOnChange}
             />
             {metaError.description ? (
-              <p className="text-sm text-[hsl(var(--primary))]">
+              <p className="text-primary text-sm">
                 {metaError.description}
               </p>
             ) : null}
@@ -171,7 +171,7 @@ export default function UpdatePickMeta({
 
                   return handleOnChange(fakeEvent);
                 }}
-                className="data-unchecked:bg-input data-checked:bg-[#A81434]"
+                className="data-unchecked:bg-input data-checked:bg-[oklch(0.472_0.178_17.5)]"
               />
             </div>
           </div>

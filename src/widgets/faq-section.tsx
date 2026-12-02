@@ -87,7 +87,7 @@ export default function FAQSection() {
                   <Linkify
                     options={{
                       className:
-                        "cursor-pointer text-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]/70",
+                        "cursor-pointer text-primary hover:text-primary/70",
                       target: "_blank",
                     }}
                   >

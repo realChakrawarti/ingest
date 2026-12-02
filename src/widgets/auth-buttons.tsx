@@ -23,8 +23,8 @@ export default function AuthButton() {
         variant="outline"
         onClick={signInWithGoogle}
       >
-        <div className="flex h-full items-center justify-center rounded-md bg-[#EA4335] p-2">
-          <SiGmail color="#FFF" className="size-full" />
+        <div className="flex h-full items-center justify-center rounded-md bg-[oklch(0.626_0.206_29.1)] p-2">
+          <SiGmail color="oklch(1 0 0)" className="size-full" />
         </div>
         <p className="tracking-wider">Google</p>
       </Button>

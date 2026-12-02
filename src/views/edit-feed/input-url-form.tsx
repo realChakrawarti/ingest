@@ -236,7 +236,7 @@ export default function InputURLForm() {
         />
         <p className="text-muted-foreground text-sm">
           {videoLink.error ? (
-            <p className="text-sm text-[hsl(var(--primary))]">
+            <p className="text-primary text-sm">
               {videoLink.error}
             </p>
           ) : inputMode === "video" ? (
