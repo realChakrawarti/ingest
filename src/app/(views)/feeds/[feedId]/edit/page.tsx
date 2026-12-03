@@ -4,15 +4,15 @@ import { useParams } from "next/navigation";
 
 import withAuth from "~/features/auth/with-auth-hoc";
 
-import EditCatalog from "~/views/edit-feed";
+import EditFeed from "~/views/edit-feed";
 
-type EditCatalogPageParams = {
+type EditFeedPageParams = {
   feedId: string;
 };
 
-function EditCatalogPage() {
-  const { feedId } = useParams<EditCatalogPageParams>();
-  return <EditCatalog feedId={feedId} />;
+function EditFeedPage() {
+  const { feedId } = useParams<EditFeedPageParams>();
+  return <EditFeed feedId={feedId} />;
 }
 
-export default withAuth(EditCatalogPage);
+export default withAuth(EditFeedPage);

@@ -42,14 +42,16 @@ export default function AddChannelPlaylistDialog({
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={handleDialogClose}>
-      <DialogTrigger asChild>
-        <Button>
-          <span className="flex items-center gap-1">
-            <SiYoutube className="size-8" />
-            <p className="hidden md:inline-block">Channel Playlist</p>
-          </span>
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button>
+            <span className="flex items-center gap-1">
+              <SiYoutube className="size-8" />
+              <p className="hidden md:inline-block">Channel Playlist</p>
+            </span>
+          </Button>
+        }
+      />
       <DialogContent className="flex max-h-[80vh] flex-col overflow-hidden px-3 py-6 sm:max-w-150">
         <DialogHeader className="px-3">
           <div className="flex items-center gap-2">

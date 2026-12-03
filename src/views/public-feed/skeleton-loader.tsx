@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Skeleton } from "~/shared/ui/skeleton";
 
 import GridContainer from "~/widgets/grid-container";
-export default function CatalogLoadingSkeleton() {
+export default function FeedLoadingSkeleton() {
   return (
     <div className="space-y-4 pt-7 pb-6">
       <section className="space-y-4 px-2 md:px-3">

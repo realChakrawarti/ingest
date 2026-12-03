@@ -1,6 +1,7 @@
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
+  ignorePatterns: [".agents"],
   jsPlugins: ["@e18e/eslint-plugin"],
   plugins: ["unicorn", "react", "nextjs", "typescript", "oxc", "promise"],
   rules: {

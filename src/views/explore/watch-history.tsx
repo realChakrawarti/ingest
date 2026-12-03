@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 
 import { parseAsString, useQueryState } from "nuqs";
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import appConfig from "~/shared/app-config";
 import { useLocalUserSettings } from "~/shared/hooks/use-local-user-settings";

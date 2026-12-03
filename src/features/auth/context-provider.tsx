@@ -17,7 +17,7 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import fetchApi from "~/shared/lib/api/fetch";
 import { Routes } from "~/shared/lib/constants";

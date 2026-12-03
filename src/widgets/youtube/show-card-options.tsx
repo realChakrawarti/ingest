@@ -86,16 +86,18 @@ export default function ShowCardOption({
     <div className="relative">
       {isMobile ? (
         <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute top-3 right-0 size-6"
-            >
-              <MoreVerticalIcon className="size-6" />
-              <span className="sr-only">Open menu</span>
-            </Button>
-          </SheetTrigger>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute top-3 right-0 size-6"
+              >
+                <MoreVerticalIcon className="size-6" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            }
+          />
           <SheetContent
             side="bottom"
             className="max-h-[50vh] min-h-20 rounded-t-2xl p-3 pt-6 [&>button]:hidden"
@@ -122,16 +124,18 @@ export default function ShowCardOption({
         </Sheet>
       ) : (
         <Popover open={isOpen} onOpenChange={setIsOpen}>
-          <PopoverTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute top-3 right-0 size-6"
-            >
-              <MoreVerticalIcon className="size-6" />
-              <span className="sr-only">Open menu</span>
-            </Button>
-          </PopoverTrigger>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute top-3 right-0 size-6"
+              >
+                <MoreVerticalIcon className="size-6" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            }
+          />
           <PopoverContent
             onClick={() => setIsOpen(false)}
             side="top"

@@ -3,7 +3,6 @@
 import * as React from "react";
 
 import { cva } from "class-variance-authority";
-import { Label as LabelPrimitive } from "radix-ui";
 
 import { cn } from "~/shared/utils/tailwind-merge";
 
@@ -15,13 +14,13 @@ const Label = ({
   ref,
   className,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) => (
-  <LabelPrimitive.Root
+}: React.ComponentProps<"label">) => (
+  <label
     ref={ref}
     className={cn(labelVariants(), className)}
     {...props}
   />
 );
-Label.displayName = LabelPrimitive.Root.displayName;
+Label.displayName = "Label";
 
 export { Label };

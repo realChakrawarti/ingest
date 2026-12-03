@@ -1,8 +1,37 @@
 {
   "$schema": "https://json.schemastore.org/commitlintrc.json",
   "extends": ["@commitlint/config-conventional"],
+  "parserPreset": {
+    "name": "conventional-changelog-conventionalcommits",
+    "parserOpts": {
+      "headerPattern": "^([\\w-]+)(?:\\((.*)\\))?!?: (.*)$",
+      "headerCorrespondence": ["type", "scope", "subject"]
+    }
+  },
   "rules": {
-    "type-enum": [2, "always", ["chore", "feat", "fix", "improve", "style"]],
+    "type-enum": [
+      2,
+      "always",
+      [
+        "ai-build",
+        "ai-chore",
+        "ai-ci",
+        "ai-docs",
+        "ai-feat",
+        "ai-fix",
+        "ai-improve",
+        "ai-perf",
+        "ai-refactor",
+        "ai-revert",
+        "ai-style",
+        "ai-test",
+        "chore",
+        "feat",
+        "fix",
+        "improve",
+        "style"
+      ]
+    ],
     "subject-empty": [2, "never"],
     "subject-full-stop": [2, "never", "."],
     "type-case": [2, "always", "lower-case"],

@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { Check, Loader2, Search } from "lucide-react";
 
 import Fuse from "fuse.js";
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import type { ZFeedByID, ZFeedPlaylist } from "~/entities/feeds/models";
 import type { ChannelPlaylist } from "~/entities/youtube/models";

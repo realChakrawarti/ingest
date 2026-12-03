@@ -3,7 +3,6 @@
 import { type PropsWithChildren, useState } from "react";
 import { Check, ChevronsUpDown, Settings } from "lucide-react";
 
-import { toast } from "sonner";
 import useSWRMutation from "swr/mutation";
 
 import type { ZUserSettings } from "~/entities/users/models";
@@ -41,6 +40,7 @@ import {
 } from "~/shared/ui/select";
 import { Separator } from "~/shared/ui/separator";
 import { Slider } from "~/shared/ui/slider";
+import { toast } from "~/shared/ui/toast";
 import { ToggleGroup, ToggleGroupItem } from "~/shared/ui/toggle-group";
 import { cn } from "~/shared/utils/tailwind-merge";
 import { getTimeDifference } from "~/shared/utils/time-diff";
@@ -48,7 +48,7 @@ import { getTimeDifference } from "~/shared/utils/time-diff";
 import { OutLink } from "./out-link";
 import Spinner from "./spinner";
 
-const initialSettings: ZUserSettings = {
+export const initialUserSettings: ZUserSettings = {
   historyDays: 15,
   playbackRate: 1,
   syncId: "",
@@ -70,7 +70,7 @@ function FormElementContainer({ children }: PropsWithChildren) {
 
 export function UserSettings() {
   const { localUserSettings, setLocalUserSettings } =
-    useLocalUserSettings(initialSettings);
+    useLocalUserSettings(initialUserSettings);
 
   const {
     data: remoteUserSettings,
@@ -97,7 +97,7 @@ export function UserSettings() {
       return JSON.parse(localSettings);
     }
 
-    return initialSettings;
+    return initialUserSettings;
   });
 
   function handleLocalChange(key: keyof ZUserSettings, value: any) {
@@ -105,7 +105,7 @@ export function UserSettings() {
   }
 
   function resetSettings() {
-    setLocalUserSettings(initialSettings);
+    setLocalUserSettings(initialUserSettings);
     toast("Global settings has been reset.");
     window.location.reload();
   }
@@ -181,19 +181,21 @@ export function UserSettings() {
   return (
     <section>
       <Dialog>
-        <DialogTrigger asChild>
-          <Button
-            aria-label="Open settings modal"
-            variant="ghost"
-            className={cn(
-              "w-full justify-start px-2",
-              "hover:bg-primary/5 hover:text-primary/80"
-            )}
-          >
-            <Settings className="mr-2 h-4 w-4" />
-            <p className="tracking-wide">Settings</p>
-          </Button>
-        </DialogTrigger>
+        <DialogTrigger
+          render={
+            <Button
+              aria-label="Open settings modal"
+              variant="ghost"
+              className={cn(
+                "w-full justify-start px-2",
+                "hover:bg-primary/5 hover:text-primary/80"
+              )}
+            >
+              <Settings className="mr-2 h-4 w-4" />
+              <p className="tracking-wide">Settings</p>
+            </Button>
+          }
+        />
         <DialogContent>
           <DialogHeader>
             <DialogTitle>User settings</DialogTitle>
@@ -252,11 +254,17 @@ export function UserSettings() {
               </Label>
               <ToggleGroup
                 id="playback-rate"
-                type="single"
-                value={userSettings?.playbackRate?.toString()}
-                onValueChange={(value) =>
-                  value &&
-                  handleLocalChange("playbackRate", Number.parseFloat(value))
+                value={
+                  userSettings?.playbackRate
+                    ? [userSettings.playbackRate.toString()]
+                    : []
+                }
+                onValueChange={(values) =>
+                  values[0] &&
+                  handleLocalChange(
+                    "playbackRate",
+                    Number.parseFloat(values[0])
+                  )
                 }
                 className="flex items-center gap-1"
               >
@@ -287,8 +295,12 @@ export function UserSettings() {
               </Label>
               <Select
                 value={userSettings?.historyDays?.toString()}
+                items={historyPeriods.map((period) => ({
+                  value: period.toString(),
+                  label: period !== 0 ? `${period} days` : "Never",
+                }))}
                 onValueChange={(value) =>
-                  handleLocalChange("historyDays", value)
+                  value !== null && handleLocalChange("historyDays", value)
                 }
               >
                 <SelectTrigger id="history-days" className="w-full">
@@ -408,21 +420,23 @@ export function VideoLanguagesCombo({
   return (
     <div className="w-full">
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            className="w-full justify-between"
-          >
-            {localLanguage
-              ? videoLanguages.find(
-                  (language) => language.value === localLanguage
-                )?.label
-              : "Default"}
-            <ChevronsUpDown className="opacity-50" />
-          </Button>
-        </PopoverTrigger>
+        <PopoverTrigger
+          render={
+            <Button
+              variant="outline"
+              role="combobox"
+              aria-expanded={open}
+              className="w-full justify-between"
+            >
+              {localLanguage
+                ? videoLanguages.find(
+                    (language) => language.value === localLanguage
+                  )?.label
+                : "Default"}
+              <ChevronsUpDown className="opacity-50" />
+            </Button>
+          }
+        />
         <PopoverContent className="w-full p-0">
           <Command className="w-full">
             <CommandInput placeholder="Search language..." className="h-9" />

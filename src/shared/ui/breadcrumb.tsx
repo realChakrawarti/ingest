@@ -1,7 +1,7 @@
 import * as React from "react";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
-
-import { Slot } from "@radix-ui/react-slot";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "~/shared/utils/tailwind-merge";
 
@@ -43,22 +43,19 @@ const BreadcrumbItem = ({
 BreadcrumbItem.displayName = "BreadcrumbItem";
 
 const BreadcrumbLink = ({
-  ref,
-  asChild,
   className,
+  render,
   ...props
-}: React.ComponentProps<"a"> & {
-  asChild?: boolean;
-}) => {
-  const Comp = asChild ? Slot : "a";
-
-  return (
-    <Comp
-      ref={ref}
-      className={cn("transition-colors hover:text-foreground", className)}
-      {...props}
-    />
-  );
+}: useRender.ComponentProps<"a">) => {
+  return useRender({
+    defaultTagName: "a",
+    render,
+    props: mergeProps<"a">(
+      { className: cn("transition-colors hover:text-foreground", className) },
+      props
+    ),
+    state: { slot: "breadcrumb-link" },
+  });
 };
 BreadcrumbLink.displayName = "BreadcrumbLink";
 

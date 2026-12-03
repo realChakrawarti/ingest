@@ -4,7 +4,8 @@ import type { VariantProps } from "class-variance-authority";
 
 import * as React from "react";
 
-import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui";
+import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
+import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 
 import { toggleVariants } from "~/shared/ui/toggle";
 
@@ -24,9 +25,9 @@ const ToggleGroup = ({
   size,
   children,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
+}: React.ComponentProps<typeof ToggleGroupPrimitive> &
   VariantProps<typeof toggleVariants>) => (
-  <ToggleGroupPrimitive.Root
+  <ToggleGroupPrimitive
     ref={ref}
     className={cn("flex items-center justify-center gap-1", className)}
     {...props}
@@ -34,10 +35,10 @@ const ToggleGroup = ({
     <ToggleGroupContext.Provider value={{ size, variant }}>
       {children}
     </ToggleGroupContext.Provider>
-  </ToggleGroupPrimitive.Root>
+  </ToggleGroupPrimitive>
 );
 
-ToggleGroup.displayName = ToggleGroupPrimitive.Root.displayName;
+ToggleGroup.displayName = "ToggleGroup";
 
 const ToggleGroupItem = ({
   ref,
@@ -46,12 +47,12 @@ const ToggleGroupItem = ({
   variant,
   size,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
+}: React.ComponentProps<typeof TogglePrimitive> &
   VariantProps<typeof toggleVariants>) => {
   const context = React.useContext(ToggleGroupContext);
 
   return (
-    <ToggleGroupPrimitive.Item
+    <TogglePrimitive
       ref={ref}
       className={cn(
         toggleVariants({
@@ -64,10 +65,10 @@ const ToggleGroupItem = ({
       {...props}
     >
       {children}
-    </ToggleGroupPrimitive.Item>
+    </TogglePrimitive>
   );
 };
 
-ToggleGroupItem.displayName = ToggleGroupPrimitive.Item.displayName;
+ToggleGroupItem.displayName = "ToggleGroupItem";
 
 export { ToggleGroup, ToggleGroupItem };

@@ -125,8 +125,14 @@ export function PodcastPlayer({
       <Separator />
       <div className="flex items-center justify-between px-3 py-1">
         <Select
-          value={playbackRate.toString() ?? "1"}
-          onValueChange={(value) => changeSpeed(Number(value))}
+          value={playbackRate.toString()}
+          items={["1", "1.25", "1.5", "1.75", "2"].map((rate) => ({
+            value: rate,
+            label: `${rate}x`,
+          }))}
+          onValueChange={(value) =>
+            value !== null && changeSpeed(Number(value))
+          }
         >
           <SelectTrigger className="w-auto gap-3">
             <div className="flex items-center gap-1">

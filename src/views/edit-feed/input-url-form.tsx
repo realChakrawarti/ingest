@@ -6,8 +6,6 @@ import {
 } from "react";
 import { Loader2 } from "lucide-react";
 
-import { toast } from "sonner";
-
 import type { ChannelDetails } from "~/entities/youtube/models";
 
 import fetchApi, { type EndpointURL } from "~/shared/lib/api/fetch";
@@ -16,6 +14,7 @@ import { Button } from "~/shared/ui/button";
 import { Checkbox } from "~/shared/ui/checkbox";
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
+import { toast } from "~/shared/ui/toast";
 import Log from "~/shared/utils/terminal-logger";
 
 import useFeedStore from "~/stores/feed-store";
@@ -236,7 +235,7 @@ export default function InputURLForm() {
         />
         <p className="text-muted-foreground text-sm">
           {videoLink.error ? (
-            <p className="text-sm text-[hsl(var(--primary))]">
+            <p className="text-validation-foreground text-sm">
               {videoLink.error}
             </p>
           ) : inputMode === "video" ? (

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactElement, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangleIcon,
@@ -10,7 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 
 import appConfig from "~/shared/app-config";
 import { Badge } from "~/shared/ui/badge";
@@ -168,13 +168,13 @@ export default function ItemCard({
 
 type DeleteModalProps = {
   handleDelete: () => void;
-  children: ReactNode;
+  children: ReactElement;
 };
 
 function DeleteModal({ children, handleDelete }: DeleteModalProps) {
   return (
     <Dialog>
-      <DialogTrigger asChild>{children}</DialogTrigger>
+      <DialogTrigger render={children} />
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center justify-center gap-2 md:justify-start">
@@ -189,11 +189,13 @@ function DeleteModal({ children, handleDelete }: DeleteModalProps) {
           <Button type="button" onClick={handleDelete}>
             Delete
           </Button>
-          <DialogClose asChild>
-            <Button type="button" variant="outline">
-              Cancel
-            </Button>
-          </DialogClose>
+          <DialogClose
+            render={
+              <Button type="button" variant="outline">
+                Cancel
+              </Button>
+            }
+          />
         </DialogFooter>
       </DialogContent>
     </Dialog>

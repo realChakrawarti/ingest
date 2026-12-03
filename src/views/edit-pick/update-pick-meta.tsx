@@ -4,7 +4,6 @@ import type { ChangeEvent, SubmitEvent } from "react";
 import { useState } from "react";
 import { Edit, Loader2 } from "lucide-react";
 
-import { toast } from "sonner";
 import useSWRMutation from "swr/mutation";
 
 import type { ZPickByID } from "~/entities/picks/models";
@@ -25,6 +24,7 @@ import {
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
 import { Switch } from "~/shared/ui/switch";
+import { toast } from "~/shared/ui/toast";
 import { getTimeDifference, timeDelta } from "~/shared/utils/time-diff";
 
 import { useMetaValidate } from "~/widgets/use-meta-validate";
@@ -93,11 +93,13 @@ export default function UpdatePickMeta({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button>
-          <Edit />
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button>
+            <Edit />
+          </Button>
+        }
+      />
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Update Pick</DialogTitle>
@@ -125,7 +127,7 @@ export default function UpdatePickMeta({
               onChange={handleOnChange}
             />
             {metaError.title ? (
-              <p className="text-sm text-[hsl(var(--primary))]">
+              <p className="text-validation-foreground text-sm">
                 {metaError.title}
               </p>
             ) : null}
@@ -140,7 +142,7 @@ export default function UpdatePickMeta({
               onChange={handleOnChange}
             />
             {metaError.description ? (
-              <p className="text-sm text-[hsl(var(--primary))]">
+              <p className="text-validation-foreground text-sm">
                 {metaError.description}
               </p>
             ) : null}
@@ -169,7 +171,6 @@ export default function UpdatePickMeta({
 
                   return handleOnChange(fakeEvent);
                 }}
-                className="data-[state=unchecked]:bg-input data-[state=checked]:bg-[#A81434]"
               />
             </div>
           </div>

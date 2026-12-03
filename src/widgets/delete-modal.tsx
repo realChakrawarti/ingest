@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import {
   AlertDialog,
@@ -16,7 +16,7 @@ import {
 import Spinner from "./spinner";
 
 interface DeleteModalProps extends AlertDialogProps {
-  children?: ReactNode | undefined;
+  children?: ReactElement | undefined;
   label: string | ReactNode;
   onDelete: () => void;
   isDeleting?: boolean;
@@ -31,9 +31,10 @@ export function DeleteModal({
 }: DeleteModalProps) {
   return (
     <AlertDialog {...rest}>
-      <AlertDialogTrigger asChild aria-label="Delete confirmation dialog">
-        {children}
-      </AlertDialogTrigger>
+      <AlertDialogTrigger
+        aria-label="Delete confirmation dialog"
+        render={children}
+      />
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>

@@ -23,7 +23,7 @@ export default function Providers({
           <ProgressProvider
             startPosition={0.3}
             height="4px"
-            color="#e11d48"
+            color="var(--theme-accent)"
             options={{ showSpinner: false }}
             shallowRouting
           >

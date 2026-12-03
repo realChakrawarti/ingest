@@ -1,7 +1,5 @@
 import { type ChangeEvent, useState } from "react";
 
-import { toast } from "sonner";
-
 import type { ZYouTubeVideoMetadata } from "~/entities/youtube/models";
 
 import fetchApi from "~/shared/lib/api/fetch";
@@ -15,6 +13,7 @@ import {
   DialogTrigger,
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
+import { toast } from "~/shared/ui/toast";
 import Log from "~/shared/utils/terminal-logger";
 
 type VideoLink = {
@@ -96,9 +95,7 @@ export default function AddVideoDialog({
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button>Add video</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button>Add video</Button>} />
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Paste YouTube video link</DialogTitle>
@@ -118,7 +115,7 @@ export default function AddVideoDialog({
             </Button>
           </div>
           {videoLink.error ? (
-            <p className="text-sm text-[hsl(var(--primary))]">
+            <p className="text-validation-foreground text-sm">
               {videoLink.error}
             </p>
           ) : null}

@@ -6,7 +6,7 @@ import { LinkIcon, PodcastIcon } from "lucide-react";
 
 import { SiReddit, SiYoutube } from "@icons-pack/react-simple-icons";
 import { parseAsString, useQueryState } from "nuqs";
-import { toast } from "sonner";
+import { toast } from "~/shared/ui/toast";
 import useSWR from "swr";
 
 import type { ZFeedByID } from "~/entities/feeds/models";

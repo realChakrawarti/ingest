@@ -1,6 +1,6 @@
 "use client";
 
-import type { PropsWithChildren } from "react";
+import type { ReactElement } from "react";
 
 import { useIsMobile } from "~/shared/hooks/use-mobile";
 import {
@@ -10,7 +10,7 @@ import {
   TooltipTrigger,
 } from "~/shared/ui/tooltip";
 
-type JustTipProps = PropsWithChildren & { label: string };
+type JustTipProps = { children: ReactElement; label: string };
 export default function JustTip({ children, label }: JustTipProps) {
   const isMobile = useIsMobile();
 
@@ -24,7 +24,7 @@ export default function JustTip({ children, label }: JustTipProps) {
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipTrigger render={children} />
         <TooltipContent>
           <p>{label}</p>
         </TooltipContent>
