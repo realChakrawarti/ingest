@@ -11,6 +11,12 @@ export const RECENT_THEME_COLORS_STORAGE_KEY = "ingest:recent-theme-colors";
 const OKLCH_PATTERN =
   /^oklch\(\s*(-?\d*\.?\d+)\s+(-?\d*\.?\d+)\s+(-?\d*\.?\d+)\s*\)$/i;
 
+const MINIMUM_TEXT_CONTRAST = 4.5;
+const LIGHT_ACCENT_FOREGROUND = "oklch(0.985 0 0)";
+const DARK_ACCENT_FOREGROUND = "oklch(0.16 0 0)";
+const WHITE_FOREGROUND = "oklch(1 0 0)";
+const BLACK_FOREGROUND = "oklch(0 0 0)";
+
 const clamp = (value: number, minimum: number, maximum: number) =>
   Math.min(Math.max(value, minimum), maximum);
 
@@ -48,24 +54,35 @@ export function parseOklch(value: string): OklchColor | null {
 }
 
 export function formatOklch(color: OklchColor) {
+  const hue = normalizeHue(round(color.h, 1));
+
   return `oklch(${round(clamp(color.l, 0, 1), 3)} ${round(
     clamp(color.c, 0, 0.4),
     3
-  )} ${round(normalizeHue(color.h), 1)})`;
+  )} ${hue})`;
 }
 
 export function getAccentForeground(color: OklchColor) {
-  const { r, g, b } = oklchToLinearSrgb(color);
-  const luminance =
-    0.2126 * clamp(r, 0, 1) +
-    0.7152 * clamp(g, 0, 1) +
-    0.0722 * clamp(b, 0, 1);
-  const lightContrast = 1.05 / (luminance + 0.05);
-  const darkContrast = (luminance + 0.05) / 0.05;
+  const backgroundLuminance = getRelativeLuminance(color);
+  const lightContrast = getContrastRatio(
+    backgroundLuminance,
+    getRelativeLuminance({ l: 0.985, c: 0, h: 0 })
+  );
+  const darkContrast = getContrastRatio(
+    backgroundLuminance,
+    getRelativeLuminance({ l: 0.16, c: 0, h: 0 })
+  );
 
-  return lightContrast >= darkContrast
-    ? "oklch(0.985 0 0)"
-    : "oklch(0.16 0 0)";
+  if (Math.max(lightContrast, darkContrast) >= MINIMUM_TEXT_CONTRAST) {
+    return lightContrast >= darkContrast
+      ? LIGHT_ACCENT_FOREGROUND
+      : DARK_ACCENT_FOREGROUND;
+  }
+
+  const whiteContrast = getContrastRatio(backgroundLuminance, 1);
+  const blackContrast = getContrastRatio(backgroundLuminance, 0);
+
+  return whiteContrast >= blackContrast ? WHITE_FOREGROUND : BLACK_FOREGROUND;
 }
 
 function oklchToLinearSrgb(color: OklchColor) {
@@ -86,6 +103,21 @@ function oklchToLinearSrgb(color: OklchColor) {
     g: -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
     b: -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   };
+}
+
+function getRelativeLuminance(color: OklchColor) {
+  const { r, g, b } = oklchToLinearSrgb(color);
+
+  return (
+    0.2126 * clamp(r, 0, 1) + 0.7152 * clamp(g, 0, 1) + 0.0722 * clamp(b, 0, 1)
+  );
+}
+
+function getContrastRatio(firstLuminance: number, secondLuminance: number) {
+  const lighter = Math.max(firstLuminance, secondLuminance);
+  const darker = Math.min(firstLuminance, secondLuminance);
+
+  return (lighter + 0.05) / (darker + 0.05);
 }
 
 function isInSrgbGamut(color: OklchColor) {
