@@ -3,7 +3,6 @@ import type { KeyedMutator } from "swr";
 import { type ChangeEvent, type SubmitEvent, useState } from "react";
 import { Edit, Loader2 } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
 import useSWRMutation from "swr/mutation";
 
 import type { ZFeedByID } from "~/entities/feeds/models";
@@ -24,6 +23,7 @@ import {
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
 import { Switch } from "~/shared/ui/switch";
+import { toast } from "~/shared/ui/toast";
 import { getTimeDifference, timeDelta } from "~/shared/utils/time-diff";
 
 import { useMetaValidate } from "~/widgets/use-meta-validate";
@@ -126,7 +126,7 @@ export default function UpdateFeedMeta({
               onChange={handleOnChange}
             />
             {metaError.title ? (
-              <p className="text-primary text-sm">
+              <p className="text-validation-foreground text-sm">
                 {metaError.title}
               </p>
             ) : null}
@@ -141,7 +141,7 @@ export default function UpdateFeedMeta({
               onChange={handleOnChange}
             />
             {metaError.description ? (
-              <p className="text-primary text-sm">
+              <p className="text-validation-foreground text-sm">
                 {metaError.description}
               </p>
             ) : null}
@@ -171,7 +171,6 @@ export default function UpdateFeedMeta({
                   return handleOnChange(fakeEvent);
                 }}
                 disabled={Boolean(isSubmitting)}
-                className="data-unchecked:bg-input data-checked:bg-[oklch(0.472_0.178_17.5)]"
               />
             </div>
           </div>

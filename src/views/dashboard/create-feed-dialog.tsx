@@ -3,7 +3,6 @@ import type { KeyedMutator } from "swr";
 import { type ChangeEvent, type SubmitEvent, useState } from "react";
 import { Loader2, PlusIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
 import useSWRMutation from "swr/mutation";
 
 import type { ZFeedByUser } from "~/entities/feeds/models";
@@ -23,6 +22,7 @@ import {
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
 import { Switch } from "~/shared/ui/switch";
+import { toast } from "~/shared/ui/toast";
 
 import { useMetaValidate } from "~/widgets/use-meta-validate";
 
@@ -99,7 +99,7 @@ export default function CreateFeedDialog({
               onChange={handleOnChange}
             />
             {metaError.title ? (
-              <p className="text-primary text-sm">
+              <p className="text-validation-foreground text-sm">
                 {metaError.title}
               </p>
             ) : null}
@@ -114,7 +114,7 @@ export default function CreateFeedDialog({
               onChange={handleOnChange}
             />
             {metaError.description ? (
-              <p className="text-primary text-sm">
+              <p className="text-validation-foreground text-sm">
                 {metaError.description}
               </p>
             ) : null}
@@ -143,7 +143,6 @@ export default function CreateFeedDialog({
 
                   return handleOnChange(fakeEvent);
                 }}
-                className="data-unchecked:bg-input data-checked:bg-[oklch(0.472_0.178_17.5)]"
               />
             </div>
           </div>

@@ -3,7 +3,6 @@ import type { KeyedMutator } from "swr";
 import { type ChangeEvent, type SubmitEvent, useState } from "react";
 import { Loader2, PlusIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
 import useSWRMutation from "swr/mutation";
 
 import { useConfetti } from "~/shared/hooks/use-confetti";
@@ -21,6 +20,7 @@ import {
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
 import { Switch } from "~/shared/ui/switch";
+import { toast } from "~/shared/ui/toast";
 
 import { useMetaValidate } from "~/widgets/use-meta-validate";
 
@@ -98,7 +98,7 @@ export default function CreatePickDialog({
               onChange={handleOnChange}
             />
             {metaError.title ? (
-              <p className="text-primary text-sm">
+              <p className="text-validation-foreground text-sm">
                 {metaError.title}
               </p>
             ) : null}
@@ -113,7 +113,7 @@ export default function CreatePickDialog({
               onChange={handleOnChange}
             />
             {metaError.description ? (
-              <p className="text-primary text-sm">
+              <p className="text-validation-foreground text-sm">
                 {metaError.description}
               </p>
             ) : null}
@@ -142,7 +142,6 @@ export default function CreatePickDialog({
 
                   return handleOnChange(fakeEvent);
                 }}
-                className="data-unchecked:bg-input data-checked:bg-[oklch(0.472_0.178_17.5)]"
               />
             </div>
           </div>

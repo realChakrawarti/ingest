@@ -1,7 +1,5 @@
 import { type ChangeEvent, useState } from "react";
 
-import { toast } from "~/shared/ui/toast";
-
 import type { ZYouTubeVideoMetadata } from "~/entities/youtube/models";
 
 import fetchApi from "~/shared/lib/api/fetch";
@@ -15,6 +13,7 @@ import {
   DialogTrigger,
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
+import { toast } from "~/shared/ui/toast";
 import Log from "~/shared/utils/terminal-logger";
 
 type VideoLink = {
@@ -116,7 +115,7 @@ export default function AddVideoDialog({
             </Button>
           </div>
           {videoLink.error ? (
-            <p className="text-primary text-sm">
+            <p className="text-validation-foreground text-sm">
               {videoLink.error}
             </p>
           ) : null}
