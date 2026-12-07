@@ -9,7 +9,7 @@
 | @icons-pack/react-simple-icons | https://github.com/icons-pack/react-simple-icons#readme | https://github.com/icons-pack/react-simple-icons.git | This package provides the Simple Icons packaged as a set of React components. | ^10.2.0 | 13.16.0 | ✅ | 26.78MB |
 | @next/third-parties | N/A | N/A | N/A | 16.5.0 | 16.5.0 | ❌ | 15.88KB |
 | @sentry/nextjs | https://github.com/getsentry/sentry-javascript/tree/master/packages/nextjs | N/A | Official Sentry SDK for Next.js | ^10.32.1 | 11.23.0 | ✅ | 2.21MB |
-| @tanstack/react-hotkeys | https://tanstack.com/hotkeys | https://github.com/TanStack/hotkeys.git | React adapter for TanStack Hotkeys | ^0.10.0 | 0.30.1 | ✅ | 82.30KB |
+| @tanstack/react-hotkeys | https://tanstack.com/hotkeys | https://github.com/TanStack/hotkeys.git | React adapter for TanStack Hotkeys | ^0.10.0 | 0.34.0 | ✅ | 86.31KB |
 | @use-gesture/react | https://use-gesture.netlify.app | https://github.com/pmndrs/use-gesture.git | React target for @use-gesture | ^10.3.1 | 10.3.1 | ❌ | 37.19KB |
 | canvas-confetti | https://github.com/catdad/canvas-confetti#readme | https://github.com/catdad/canvas-confetti.git | performant confetti animation in the browser | ^1.9.3 | 1.9.4 | ✅ | 92.37KB |
 | class-variance-authority | https://github.com/joe-bell/cva#readme | https://github.com/joe-bell/cva.git | Class Variance Authority 🧬 | ^0.7.1 | 0.7.1 | ❌ | 22.07KB |
@@ -21,10 +21,10 @@
 | firebase | https://firebase.google.com/ | https://github.com/firebase/firebase-js-sdk.git | Firebase JavaScript library for web and Node.js | ^10.14.1 | 13.4.0 | ✅ | 39.86MB |
 | firebase-admin | https://firebase.google.com/ | https://github.com/firebase/firebase-admin-node.git | Firebase admin SDK for Node.js | ^13.3.0 | 14.5.1 | ✅ | 1.43MB |
 | fuse.js | http://fusejs.io | https://github.com/krisk/Fuse.git | Lightweight fuzzy-search | ^7.1.0 | 7.5.0 | ✅ | 417.20KB |
-| jose | https://github.com/panva/jose | https://github.com/panva/jose.git | JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes | ^6.2.19 | 6.2.19 | ❌ | 222.45KB |
+| jose | https://github.com/panva/jose | https://github.com/panva/jose.git | JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes | ^6.2.19 | 6.3.0 | ✅ | 226.02KB |
 | linkify-react | https://linkify.js.org | https://github.com/nfrasser/linkifyjs.git | React element interface for linkifyjs | ^4.4.0 | 4.4.0 | ❌ | 18.05KB |
 | linkifyjs | https://linkify.js.org | https://github.com/nfrasser/linkifyjs.git | Find URLs, email addresses, #hashtags and @mentions in plain-text strings, then convert them into HTML <a> links. | ^4.4.0 | 4.4.0 | ❌ | 270.03KB |
-| lucide-react | https://lucide.dev | N/A | A Lucide icon library package for React applications. | ^0.439.0 | 1.87.0 | ✅ | 37.00MB |
+| lucide-react | https://lucide.dev | N/A | A Lucide icon library package for React applications. | ^0.439.0 | 1.88.0 | ✅ | 37.07MB |
 | nanoid | https://github.com/ai/nanoid#readme | https://github.com/ai/nanoid.git | A tiny (117 bytes), secure URL-friendly unique string ID generator | ^5.1.0 | 6.0.2 | ✅ | 14.73KB |
 | next | https://nextjs.org | N/A | The React Framework | 16.5.0 | 16.5.0 | ❌ | 198.50MB |
 | next-themes | https://github.com/pacocoursey/next-themes#readme | https://github.com/pacocoursey/next-themes.git | An abstraction for themes in your React app. | ^0.4.6 | 0.4.6 | ❌ | 33.78KB |
@@ -37,7 +37,6 @@
 | rehype-sanitize | https://github.com/rehypejs/rehype-sanitize#readme | https://github.com/rehypejs/rehype-sanitize.git | rehype plugin to sanitize HTML | ^6.0.0 | 6.0.0 | ❌ | 20.79KB |
 | remark-gfm | https://github.com/remarkjs/remark-gfm#readme | https://github.com/remarkjs/remark-gfm.git | remark plugin to support GFM (autolink literals, footnotes, strikethrough, tables, tasklists) | ^4.0.1 | 4.0.1 | ❌ | 21.99KB |
 | shadcn | https://ui.shadcn.com | https://github.com/shadcn-ui/ui.git | Add components to your apps. | ^4.24.1 | 4.24.1 | ❌ | 213.79KB |
-| slick-carousel | https://github.com/kenwheeler/slick#readme | https://github.com/kenwheeler/slick.git | the last carousel you'll ever need | ^1.8.1 | 2.0.0 | ✅ | 188.90KB |
 | swr | https://swr.vercel.app | https://github.com/vercel/swr.git | React Hooks library for remote data fetching | ^2.3.3 | 2.5.1 | ✅ | 320.31KB |
 | tailwind-merge | https://github.com/dcastil/tailwind-merge | N/A | Merge Tailwind CSS classes without style conflicts | ^2.6.0 | 3.7.3 | ✅ | 1.11MB |
 | tailwind-variants | https://github.com/heroui-inc/tailwind-variants#readme | https://github.com/heroui-inc/tailwind-variants.git | 🦄 Tailwindcss first-class variant API | ^0.2.1 | 4.1.0 | ✅ | 808.97KB |
@@ -65,8 +64,8 @@
 | @vitest/browser-preview | https://vitest.dev/guide/browser | https://github.com/vitest-dev/vitest.git | Browser running for Vitest using your browser of choice | ^4.1.10 | 5.1.2 | ✅ | 12.87KB |
 | firebase-tools | https://github.com/firebase/firebase-tools | https://github.com/firebase/firebase-tools.git | Command-Line Interface for Firebase | ^13.31.1 | 15.38.1 | ✅ | 6.23MB |
 | husky | https://github.com/typicode/husky#readme | https://github.com/typicode/husky.git | Modern native Git hooks | ^9.1.7 | 9.1.7 | ❌ | 4.04KB |
-| oxfmt | https://oxc.rs/docs/guide/usage/formatter | https://github.com/oxc-project/oxc | Formatter for the JavaScript Oxidation Compiler | ^0.53.0 | 0.81.0 | ✅ | 9.72MB |
-| oxlint | https://oxc.rs/docs/guide/usage/linter | https://github.com/oxc-project/oxc | Linter for the JavaScript Oxidation Compiler | ^1.96.0 | 1.96.0 | ❌ | 2.46MB |
+| oxfmt | https://oxc.rs/docs/guide/usage/formatter | https://github.com/oxc-project/oxc | Formatter for the JavaScript Oxidation Compiler | ^0.53.0 | 0.82.0 | ✅ | 9.72MB |
+| oxlint | https://oxc.rs/docs/guide/usage/linter | https://github.com/oxc-project/oxc | Linter for the JavaScript Oxidation Compiler | ^1.96.0 | 1.97.0 | ✅ | 2.47MB |
 | postcss | https://postcss.org/ | https://github.com/postcss/postcss.git | Tool for transforming styles with JS plugins | ^8.5.34 | 8.5.34 | ❌ | 221.41KB |
 | standard-version | https://github.com/conventional-changelog/standard-version#readme | https://github.com/conventional-changelog/standard-version.git | replacement for `npm version` with automatic CHANGELOG generation | ^9.5.0 | 9.5.0 | ❌ | 136.39KB |
 | tailwindcss | https://tailwindcss.com | N/A | A utility-first CSS framework for rapidly building custom user interfaces. | ^4.3.5 | 4.3.5 | ❌ | 787.20KB |
