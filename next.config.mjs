@@ -3,13 +3,16 @@
 import { withSentryConfig } from "@sentry/nextjs";
 
 const nextConfig = {
+  agentRules: false,
   // Shows logs of API calls made during development
   logging: {
     fetches: {
       fullUrl: true,
     },
   },
-  // reactStrictMode: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default withSentryConfig(nextConfig, {
