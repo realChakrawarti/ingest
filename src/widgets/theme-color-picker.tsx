@@ -15,9 +15,12 @@ import {
   DialogTrigger,
 } from "~/shared/ui/dialog";
 import {
+  applyThemeAccent,
+  getStoredThemeAccent,
+} from "~/shared/theme/theme-accent";
+import {
   DEFAULT_OKLCH_COLOR,
   formatOklch,
-  getAccentForeground,
   getMaxChroma,
   normalizeHue,
   parseOklch,
@@ -247,15 +250,11 @@ export default function ThemeColorPicker() {
   const recentColorsRef = useRef<string[]>([]);
 
   useEffect(() => {
+    const storedColor = getStoredThemeAccent();
+    colorRef.current = storedColor;
+    setColor(storedColor);
+
     try {
-      const storedColor = window.localStorage.getItem(THEME_ACCENT_STORAGE_KEY);
-      const parsedColor = storedColor ? parseOklch(storedColor) : null;
-
-      if (parsedColor) {
-        colorRef.current = parsedColor;
-        setColor(parsedColor);
-      }
-
       const storedRecentColors = window.localStorage.getItem(
         RECENT_THEME_COLORS_STORAGE_KEY
       );
@@ -282,60 +281,19 @@ export default function ThemeColorPicker() {
   }, []);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const previousAccent = root.style.getPropertyValue("--theme-accent");
-    const previousForeground = root.style.getPropertyValue(
-      "--theme-accent-foreground"
-    );
-    const previousThemeAttribute = root.getAttribute("data-theme-accent");
-
-    root.setAttribute("data-theme-accent", "true");
-
-    return () => {
-      if (previousAccent) {
-        root.style.setProperty("--theme-accent", previousAccent);
-      } else {
-        root.style.removeProperty("--theme-accent");
-      }
-
-      if (previousForeground) {
-        root.style.setProperty("--theme-accent-foreground", previousForeground);
-      } else {
-        root.style.removeProperty("--theme-accent-foreground");
-      }
-
-      if (previousThemeAttribute === null) {
-        root.removeAttribute("data-theme-accent");
-      } else {
-        root.setAttribute("data-theme-accent", previousThemeAttribute);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
     if (!ready) {
       return;
     }
 
-    const root = document.documentElement;
-    root.style.setProperty("--theme-accent", formatOklch(color));
-    root.style.setProperty(
-      "--theme-accent-foreground",
-      getAccentForeground(color)
-    );
+    applyThemeAccent(color);
   }, [color, ready]);
 
   const updateColor = useCallback((nextColor: OklchColor) => {
     const formattedColor = formatOklch(nextColor);
-    const root = document.documentElement;
 
     colorRef.current = nextColor;
     setColor(nextColor);
-    root.style.setProperty("--theme-accent", formattedColor);
-    root.style.setProperty(
-      "--theme-accent-foreground",
-      getAccentForeground(nextColor)
-    );
+    applyThemeAccent(nextColor);
 
     try {
       window.localStorage.setItem(THEME_ACCENT_STORAGE_KEY, formattedColor);

@@ -6,6 +6,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import AuthContextProvider from "~/features/auth/context-provider";
 
+import ThemeAccent from "~/shared/theme/theme-accent";
 import { SidebarProvider } from "~/shared/ui/sidebar";
 
 export default function Providers({
@@ -19,6 +20,7 @@ export default function Providers({
       disableTransitionOnChange
     >
       <NuqsAdapter>
+        <ThemeAccent />
         <AuthContextProvider>
           <ProgressProvider
             startPosition={0.3}
