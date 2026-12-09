@@ -39,10 +39,8 @@ export async function generateMetadata({
 
 export const revalidate = 600; // Cache the page for 10 minutes, unless revalidated on updates
 
-export default async function PublicFeedPage({
-  params,
-  searchParams,
-}: PublicFeedParams) {
+export default async function PublicFeedPage(props: PublicFeedParams) {
+  const searchParams = await props.searchParams;
   const resolvedSearchParams = await (searchParams ||
     Promise.resolve(
       {} as { channelId?: string; duration?: "short" | "medium" | "long" }
@@ -50,7 +48,7 @@ export default async function PublicFeedPage({
   const channelId = resolvedSearchParams?.channelId;
   const duration = resolvedSearchParams?.duration;
 
-  const { feedId } = await params;
+  const { feedId } = await props.params;
 
   return (
     <PubliFeed

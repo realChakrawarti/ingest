@@ -9,6 +9,9 @@ const nextConfig = {
       fullUrl: true,
     },
   },
+  experimental: {
+    agentUpgrade: "latest",
+  },
   // reactStrictMode: false,
 };
 

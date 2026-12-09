@@ -14,9 +14,9 @@ const whiteListedEndpoints = [
   "/api/users/get-sync",
 ];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  // Allow this specific path to bypass middleware logic
+  // Allow this specific path to bypass proxy logic
   if (whiteListedEndpoints.includes(pathname)) {
     Log.info(`Whitelisted endpoint hit: ${pathname}`);
     return NextResponse.next();
@@ -46,7 +46,7 @@ export async function middleware(request: NextRequest) {
       request.headers.set("userId", userId);
     }
   } catch (err) {
-    Log.fatal("Failed authorization on middleware", err);
+    Log.fatal("Failed authorization on proxy", err);
     return NxResponse.fail(
       "Unable to verify credentials.",
       {
