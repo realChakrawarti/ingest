@@ -17,7 +17,7 @@ import {
 import {
   applyThemeAccent,
   getStoredThemeAccent,
-} from "~/shared/theme/theme-accent";
+} from "~/shared/theme/theme-accent-utils";
 import {
   DEFAULT_OKLCH_COLOR,
   formatOklch,
