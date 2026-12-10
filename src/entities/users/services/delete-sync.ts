@@ -14,14 +14,17 @@ export async function deleteSync(userId: string, syncId: string) {
     updatedAt: new Date(),
   });
 
-  try {
-    syncTypes.forEach(
-      async (type) =>
-        await kv.values.delete(namespaceId, `${syncId}:${type}`, {
-          account_id: accountId,
-        })
-    );
-  } catch (err) {
-    Log.fail(err);
+  const deletions = await Promise.allSettled(
+    syncTypes.map((type) =>
+      kv.values.delete(namespaceId, `${syncId}:${type}`, {
+        account_id: accountId,
+      })
+    )
+  );
+
+  for (const deletion of deletions) {
+    if (deletion.status === "rejected") {
+      Log.fail(deletion.reason);
+    }
   }
 }
