@@ -1,16 +1,29 @@
-import type { NextPage } from "next";
-import type { ErrorProps } from "next/error";
-import NextError from "next/error";
+"use client";
+
+import { useEffect } from "react";
 
 import * as Sentry from "@sentry/nextjs";
 
-const CustomErrorComponent: NextPage<ErrorProps> = (props) => {
-  return <NextError statusCode={props.statusCode} />;
-};
+import { Button } from "~/shared/ui/button";
 
-CustomErrorComponent.getInitialProps = async (contextData) => {
-  await Sentry.captureUnderscoreErrorException(contextData);
-  return NextError.getInitialProps(contextData);
-};
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
 
-export default CustomErrorComponent;
+  return (
+    <div className="flex flex-col items-center gap-3 p-6 text-center">
+      <h2 className="text-lg font-semibold">Something went wrong</h2>
+      <p className="text-muted-foreground text-sm">{error?.digest}</p>
+      <Button type="button" onClick={() => reset()}>
+        Try again
+      </Button>
+    </div>
+  );
+}
