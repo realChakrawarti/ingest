@@ -14,10 +14,11 @@ type ContextParams = {
 };
 
 export async function PATCH(request: NextRequest, ctx: ContextParams) {
-  const userId = await getUserIdHeader();
-  const { pickId } = await ctx.params;
-
-  const body = await request.json();
+  const [userId, { pickId }, body] = await Promise.all([
+    getUserIdHeader(),
+    ctx.params,
+    request.json(),
+  ]);
 
   const { success, data, error } = YouTubeVideoMetadataSchema.safeParse(body);
 

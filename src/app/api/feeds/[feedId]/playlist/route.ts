@@ -17,8 +17,10 @@ type ContextParams = {
 };
 
 export async function PATCH(request: NextRequest, ctx: ContextParams) {
-  const userId = await getUserIdHeader();
-  const { feedId } = await ctx.params;
+  const [userId, { feedId }] = await Promise.all([
+    getUserIdHeader(),
+    ctx.params,
+  ]);
 
   if (!feedId) {
     return NxResponse.fail(
@@ -66,10 +68,11 @@ export async function PATCH(request: NextRequest, ctx: ContextParams) {
 }
 
 export async function DELETE(request: NextRequest, ctx: ContextParams) {
-  const userId = await getUserIdHeader();
-  const { feedId } = await ctx.params;
-
-  const body = await request.json();
+  const [userId, { feedId }, body] = await Promise.all([
+    getUserIdHeader(),
+    ctx.params,
+    request.json(),
+  ]);
 
   const { success, error, data } = FeedPlaylistSchema.safeParse(body);
 

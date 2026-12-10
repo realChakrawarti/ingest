@@ -14,9 +14,10 @@ type ContextParams = {
 };
 
 export async function PATCH(request: NextRequest, ctx: ContextParams) {
-  const { pickId } = await ctx.params;
-
-  const body = await request.json();
+  const [{ pickId }, body] = await Promise.all([
+    ctx.params,
+    request.json(),
+  ]);
 
   const { success, data, error } = PickMetaSchema.omit({
     lastUpdatedAt: true,
