@@ -93,7 +93,7 @@ export default function AuthContextProvider({ children }: PropsWithChildren) {
 
   const logout = async () => {
     signOut(client.auth);
-    await fetchApi("/logout");
+    await fetchApi("/logout", { method: "POST" });
     toast("You have logged out successfully.");
     router.push(Routes.ROOT);
   };
