@@ -1,6 +1,6 @@
 "use client";
 
-import { type PropsWithChildren, useState } from "react";
+import { type PropsWithChildren, useEffect, useState } from "react";
 import { Check, ChevronsUpDown, Settings } from "lucide-react";
 
 import useSWRMutation from "swr/mutation";
@@ -91,14 +91,23 @@ export function UserSettings() {
     }
   );
 
-  const [userSettings, setUserSettings] = useState<ZUserSettings>(() => {
-    const localSettings = globalThis.localStorage?.getItem(LOCAL_USER_SETTINGS);
-    if (localSettings) {
-      return JSON.parse(localSettings);
-    }
+  const [userSettings, setUserSettings] =
+    useState<ZUserSettings>(initialUserSettings);
 
-    return initialUserSettings;
-  });
+  // Load persisted settings after mount so server and first client render match.
+  useEffect(() => {
+    try {
+      const localSettings = globalThis.localStorage?.getItem(
+        LOCAL_USER_SETTINGS
+      );
+
+      if (localSettings) {
+        setUserSettings(JSON.parse(localSettings));
+      }
+    } catch {
+      // Ignore malformed persisted settings and keep the defaults.
+    }
+  }, []);
 
   function handleLocalChange(key: keyof ZUserSettings, value: any) {
     setUserSettings((prev) => ({ ...prev, [key]: value }));

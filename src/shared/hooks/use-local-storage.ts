@@ -7,10 +7,18 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 import Log from "../utils/terminal-logger";
 
 const getLocalStorageItem = (key: string) => {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
   return window.localStorage.getItem(key);
 };
 
 const useLocalStorageSubscribe = (callback: () => void) => {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
   window.addEventListener("storage", callback);
   return () => window.removeEventListener("storage", callback);
 };
