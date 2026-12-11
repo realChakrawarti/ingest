@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { Check, Loader2, Search } from "lucide-react";
 
 import { SiReddit } from "@icons-pack/react-simple-icons";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import useSWR, { type KeyedMutator } from "swr";
 
 import type { ZFeedByID, ZFeedSubreddit } from "~/entities/feeds/models";

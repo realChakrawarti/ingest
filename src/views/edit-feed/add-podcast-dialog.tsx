@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useParams } from "next/navigation";
 import { Check, Loader2, PodcastIcon, Search } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import useSWR from "swr";
 
 import type { ZFeedByID, ZFeedPodcast } from "~/entities/feeds/models";

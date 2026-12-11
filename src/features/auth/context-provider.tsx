@@ -19,7 +19,7 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import fetchApi from "~/shared/lib/api/fetch";
 import { Routes } from "~/shared/lib/constants";

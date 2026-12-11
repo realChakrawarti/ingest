@@ -52,14 +52,15 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "~/shared/ui/sidebar";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/shared/ui/tooltip";
 import { cn } from "~/shared/utils/tailwind-merge";
 
 import Feedback from "./feedback";
 import Spinner from "./spinner";
 import ThemeToggle from "./theme-toggle";
-import { initialUserSettings, UserSettings } from "./user-settings";
+import { UserSettings } from "./user-settings";
+import { initialUserSettings } from "./initial-user-settings";
 
 export default function AppSidebar() {
   return (

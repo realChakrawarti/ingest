@@ -10,7 +10,7 @@ import {
 
 import { useLiveQuery } from "dexie-react-hooks";
 import Linkify from "linkify-react";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import type { ZVideoMetadataCompatible } from "~/entities/feeds/models";
 

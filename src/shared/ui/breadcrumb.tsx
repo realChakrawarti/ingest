@@ -66,8 +66,6 @@ const BreadcrumbPage = ({
 }: React.ComponentProps<"span">) => (
   <span
     ref={ref}
-    role="link"
-    aria-disabled="true"
     aria-current="page"
     className={cn("font-normal text-foreground", className)}
     {...props}

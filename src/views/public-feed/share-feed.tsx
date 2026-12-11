@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CopyIcon, ShareIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import appConfig from "~/shared/app-config";
 import { Button } from "~/shared/ui/button";

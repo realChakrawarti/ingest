@@ -42,7 +42,7 @@ export function useMetaValidate({
       setMeta(initialState);
       setMetaError(initialErrorState);
     };
-  }, [title, description]);
+  }, [title, description, isPublic]);
 
   const [meta, setMeta] = useState(initialState);
 

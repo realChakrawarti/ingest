@@ -19,6 +19,7 @@ export default function ContinueWatching() {
   const [history, setHistory] = useState<History[]>([]);
 
   const { localUserSettings } = useLocalUserSettings(null);
+  const watchedPercentage = localUserSettings?.watchedPercentage;
 
   useEffect(() => {
     const getWatchHistory = async () => {
@@ -28,14 +29,17 @@ export default function ContinueWatching() {
           .reverse()
           .sortBy("updatedAt")) ?? [];
 
-      const filteredIndexedHistory = indexedHistory.filter(
-        (item) => item.completed < localUserSettings.watchedPercentage
-      );
+      const filteredIndexedHistory =
+        watchedPercentage === undefined
+          ? indexedHistory
+          : indexedHistory.filter(
+              (item) => item.completed < watchedPercentage
+            );
       setHistory(filteredIndexedHistory);
     };
 
     getWatchHistory();
-  }, []);
+  }, [watchedPercentage]);
 
   if (history.length) {
     return (

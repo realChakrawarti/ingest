@@ -6,7 +6,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 
 import { indexedDB } from "~/shared/lib/api/dexie";
 import { Button } from "~/shared/ui/button";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 export default function AddToFavorites({
   feedId,

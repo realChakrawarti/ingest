@@ -9,7 +9,7 @@ import {
   PlusCircle,
 } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import fetchApi from "~/shared/lib/api/fetch";
 import { Button } from "~/shared/ui/button";

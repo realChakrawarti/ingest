@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import { getTimeDifference } from "~/shared/utils/time-diff";
 

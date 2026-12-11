@@ -8,6 +8,7 @@ import useSWRMutation from "swr/mutation";
 import type { ZUserSettings } from "~/entities/users/models";
 
 import appConfig from "~/shared/app-config";
+import { initialUserSettings } from "~/widgets/initial-user-settings";
 import { useLocalUserSettings } from "~/shared/hooks/use-local-user-settings";
 import { indexedDB } from "~/shared/lib/api/dexie";
 import fetchApi from "~/shared/lib/api/fetch";
@@ -40,22 +41,13 @@ import {
 } from "~/shared/ui/select";
 import { Separator } from "~/shared/ui/separator";
 import { Slider } from "~/shared/ui/slider";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import { ToggleGroup, ToggleGroupItem } from "~/shared/ui/toggle-group";
 import { cn } from "~/shared/utils/tailwind-merge";
 import { getTimeDifference } from "~/shared/utils/time-diff";
 
 import { OutLink } from "./out-link";
 import Spinner from "./spinner";
-
-export const initialUserSettings: ZUserSettings = {
-  historyDays: 15,
-  playbackRate: 1,
-  syncId: "",
-  videoLanguage: "",
-  watchedPercentage: appConfig.watchedPercentage,
-  thumbnailGrayscale: 0,
-};
 
 const playbackRates = [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
 const historyPeriods = [0, 15, 30, 60, 90];
