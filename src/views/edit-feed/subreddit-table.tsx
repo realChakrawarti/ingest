@@ -5,12 +5,11 @@ import {
   TableBody,
   TableCaption,
   TableCell,
-  TableHead,
-  TableHeader,
   TableRow,
 } from "~/shared/ui/table";
 
 import { FeedItemDeleteButton, FeedItemIdentity } from "./feed-item-cells";
+import FeedTableHeader from "./feed-table-header";
 
 interface SubredditTableProps {
   subreddits: ZFeedSubreddit[];
@@ -30,14 +29,7 @@ export default function SubredditTable({
       <TableCaption>
         <b>{subreddits?.length} of 10</b> subreddits added.
       </TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead className="max-w-12.5">SL No</TableHead>
-          <TableHead>Subreddit</TableHead>
-          <TableHead>Subreddit ID</TableHead>
-          <TableHead />
-        </TableRow>
-      </TableHeader>
+      <FeedTableHeader idLabel="Subreddit ID" nameLabel="Subreddit" />
       <TableBody>
         {subreddits?.map((subreddit, idx: number) => {
           const {
@@ -54,7 +46,11 @@ export default function SubredditTable({
                 <FeedItemIdentity
                   imageUrl={subredditIcon}
                   imageAlt={subredditUrl}
-                  href={subredditUrl ? `https://www.reddit.com${subredditUrl}` : null}
+                  href={
+                    subredditUrl
+                      ? `https://www.reddit.com${subredditUrl}`
+                      : null
+                  }
                   title={subredditTitle}
                 />
               </TableCell>

@@ -1,40 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Archive,
   BookOpen,
   Clock8,
-  CopyIcon,
   History,
   HomeIcon,
   LayoutDashboard,
-  LogOutIcon,
   PinIcon,
-  PlusIcon,
 } from "lucide-react";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
 
 import { useAuth } from "~/features/auth/context-provider";
 
-import { useLocalUserSettings } from "~/shared/hooks/use-local-user-settings";
 import { indexedDB } from "~/shared/lib/api/dexie";
-import fetchApi from "~/shared/lib/api/fetch";
 import { Button } from "~/shared/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "~/shared/ui/dropdown-menu";
 import { Separator } from "~/shared/ui/separator";
 import {
   Sidebar,
@@ -43,7 +26,6 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuBadge,
   SidebarMenuButton,
@@ -52,15 +34,12 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "~/shared/ui/sidebar";
-import { toast } from "~/shared/ui/toast-manager";
-import { Tooltip, TooltipContent, TooltipTrigger } from "~/shared/ui/tooltip";
 import { cn } from "~/shared/utils/tailwind-merge";
 
 import Feedback from "./feedback";
-import Spinner from "./spinner";
 import ThemeToggle from "./theme-toggle";
+import UserGroup from "./user-group";
 import { UserSettings } from "./user-settings";
-import { initialUserSettings } from "./initial-user-settings";
 
 export default function AppSidebar() {
   return (
@@ -130,157 +109,6 @@ function LocalGroup() {
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
-}
-
-import { AvatarFallback, AvatarImage, Avatar } from "~/shared/ui/avatar";
-
-import AuthButton from "./auth-buttons";
-
-function UserGroup() {
-  const { user, logout } = useAuth();
-  const { setLocalUserSettingsField } =
-    useLocalUserSettings(initialUserSettings);
-
-  const {
-    data: userSyncId,
-    isLoading: isLoadingSyncId,
-    mutate: revalidateSyncId,
-  } = useSWR(user ? "/users/sync" : null, (url) => fetchApi(url), {
-    errorRetryCount: 0,
-    revalidateOnFocus: false,
-  });
-
-  const { trigger: createSyncId, isMutating: isCreatingSyncId } =
-    useSWRMutation("/users/sync", (url) => fetchApi(url, { method: "POST" }));
-
-  useEffect(() => {
-    const syncId = userSyncId?.data?.syncId;
-
-    if (syncId) {
-      setLocalUserSettingsField("syncId", syncId);
-    }
-  }, [userSyncId, setLocalUserSettingsField]);
-
-  async function handleCreateSyncId() {
-    const result = await createSyncId();
-
-    if (result?.success) {
-      const syncIdResponse = await revalidateSyncId();
-      const syncId = syncIdResponse?.data?.syncId;
-
-      if (syncId) {
-        setLocalUserSettingsField("syncId", syncId);
-      }
-
-      toast("Created Sync ID successfully.");
-    }
-  }
-
-  async function handleCopySyncId(syncId: string) {
-    try {
-      await navigator.clipboard.writeText(syncId);
-      toast("Sync ID copied to your clipboard.");
-    } catch {
-      toast("Unable to access clipboard. Please copy manually.");
-    }
-  }
-
-  return (
-    <>
-      <SidebarHeader className="h-14 justify-center border-b px-4">
-        {user ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="rounded-md"
-                  aria-label="Open user menu"
-                />
-              }
-            >
-              <Avatar className="size-9 rounded-md">
-                <AvatarImage
-                  src={
-                    user.photoURL ||
-                    `https://ui-avatars.com/api/?name=${user.displayName}&background=random&size=96`
-                  }
-                  alt={user.displayName || "User avatar"}
-                />
-                <AvatarFallback className="rounded-md">
-                  {user.displayName || "User"}
-                </AvatarFallback>
-              </Avatar>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="min-w-56">
-              <DropdownMenuGroup>
-                <DropdownMenuLabel className="truncate font-medium">
-                  {user.displayName || "User"}
-                </DropdownMenuLabel>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                {isLoadingSyncId ? (
-                  <DropdownMenuItem disabled>
-                    Checking Sync ID...
-                  </DropdownMenuItem>
-                ) : userSyncId?.data?.syncId ? (
-                  <div className="flex items-center gap-1">
-                    <DropdownMenuItem
-                      disabled
-                      className="min-w-0 flex-1 justify-start px-2 font-mono text-sm"
-                    >
-                      <span className="truncate">{userSyncId.data.syncId}</span>
-                    </DropdownMenuItem>
-                    <Tooltip>
-                      <TooltipTrigger
-                        render={
-                          <DropdownMenuItem
-                            aria-label="Copy Sync ID"
-                            className="hover:bg-accent hover:text-accent-foreground size-7 shrink-0 justify-center p-0"
-                            onClick={() =>
-                              handleCopySyncId(userSyncId.data.syncId)
-                            }
-                          />
-                        }
-                      >
-                        <CopyIcon />
-                      </TooltipTrigger>
-                      <TooltipContent side="right">Copy Sync ID</TooltipContent>
-                    </Tooltip>
-                  </div>
-                ) : (
-                  <DropdownMenuItem
-                    disabled={isCreatingSyncId}
-                    onClick={handleCreateSyncId}
-                  >
-                    {isCreatingSyncId ? (
-                      <Spinner className="size-4" />
-                    ) : (
-                      <PlusIcon />
-                    )}
-                    {isCreatingSyncId
-                      ? "Creating Sync ID..."
-                      : "Create Sync ID"}
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem onClick={logout}>
-                  <LogOutIcon />
-                  Logout
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        ) : (
-          <AuthButton />
-        )}
-      </SidebarHeader>
-    </>
   );
 }
 

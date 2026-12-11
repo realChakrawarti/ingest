@@ -2,11 +2,9 @@ import type { KeyedMutator } from "swr";
 
 import { type ChangeEvent, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
-import { Check, Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import Fuse from "fuse.js";
-import { toast } from "~/shared/ui/toast-manager";
-import SelectedItemChips from "./selected-item-chips";
 
 import type { ZFeedByID, ZFeedPlaylist } from "~/entities/feeds/models";
 import type { ChannelPlaylist } from "~/entities/youtube/models";
@@ -17,9 +15,13 @@ import { Button } from "~/shared/ui/button";
 import { Checkbox } from "~/shared/ui/checkbox";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
 import useFeedStore from "~/stores/feed-store";
+
+import AddItemsButton from "./add-items-button";
+import SelectedItemChips from "./selected-item-chips";
 
 export default function PlaylistSelectionForm({
   revalidateFeed,
@@ -182,31 +184,12 @@ export default function PlaylistSelectionForm({
         >
           Back
         </Button>
-        <Button
+        <AddItemsButton
+          count={selectedPlaylists.length}
+          isLoading={isLoading}
           onClick={handleAddPlaylists}
-          disabled={selectedPlaylists.length === 0 || isLoading}
-          className="flex-1"
-        >
-          <div className="flex items-center gap-2">
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                <p>
-                  Adding {selectedPlaylists.length} Playlist
-                  {selectedPlaylists.length !== 1 ? "s..." : "..."}
-                </p>
-              </>
-            ) : (
-              <>
-                <Check className="mr-2 h-4 w-4" />
-                <p>
-                  Add {selectedPlaylists.length} Playlist
-                  {selectedPlaylists.length !== 1 ? "s" : ""}
-                </p>
-              </>
-            )}
-          </div>
-        </Button>
+          singularNoun="Playlist"
+        />
       </div>
     </div>
   );

@@ -5,10 +5,8 @@ import type { KeyedMutator } from "swr";
 import type { ChangeEvent } from "react";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { Check, Loader2, PodcastIcon, Search } from "lucide-react";
+import { PodcastIcon, Search } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast-manager";
-import SelectedItemChips from "./selected-item-chips";
 import useSWR from "swr";
 
 import type { ZFeedByID, ZFeedPodcast } from "~/entities/feeds/models";
@@ -29,11 +27,15 @@ import {
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
 import { OutLink } from "~/widgets/out-link";
 
 import useFeedStore from "~/stores/feed-store";
+
+import AddItemsButton from "./add-items-button";
+import SelectedItemChips from "./selected-item-chips";
 
 async function getPodcasts(query: string) {
   const response = await fetchApi(`/podcast?q=${query}`);
@@ -171,31 +173,12 @@ export default function AddPodcastDialog({
           />
 
           <div className="flex gap-2">
-            <Button
+            <AddItemsButton
+              count={selectedPodcasts.length}
+              isLoading={isLoadingUpdate}
               onClick={handleAddPodcast}
-              disabled={selectedPodcasts.length === 0 || isLoadingUpdate}
-              className="flex-1"
-            >
-              <div className="flex items-center gap-2">
-                {isLoadingUpdate ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    <p>
-                      Adding {selectedPodcasts.length} Podcasts
-                      {selectedPodcasts.length !== 1 ? "s..." : "..."}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <Check className="mr-2 h-4 w-4" />
-                    <p>
-                      Add {selectedPodcasts.length} Podcast
-                      {selectedPodcasts.length !== 1 ? "s" : ""}
-                    </p>
-                  </>
-                )}
-              </div>
-            </Button>
+              singularNoun="Podcast"
+            />
           </div>
 
           <Separator />
@@ -302,7 +285,11 @@ function SearchDropdown({
                   </p>
                 </div>
               </div>
-              <Checkbox checked={podcastAlreadySelected(podcast.id)} tabIndex={-1} aria-hidden="true" />
+              <Checkbox
+                checked={podcastAlreadySelected(podcast.id)}
+                tabIndex={-1}
+                aria-hidden="true"
+              />
             </div>
           );
         })

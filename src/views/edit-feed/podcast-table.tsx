@@ -5,12 +5,11 @@ import {
   TableBody,
   TableCaption,
   TableCell,
-  TableHead,
-  TableHeader,
   TableRow,
 } from "~/shared/ui/table";
 
 import { FeedItemDeleteButton, FeedItemIdentity } from "./feed-item-cells";
+import FeedTableHeader from "./feed-table-header";
 
 interface PodcastTableProps {
   podcasts: ZFeedPodcast[];
@@ -28,14 +27,7 @@ export default function PodcastTable({
   return (
     <Table>
       <TableCaption>A list of podcasts.</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead className="max-w-12.5">SL No</TableHead>
-          <TableHead>Podcast Title</TableHead>
-          <TableHead>Podcast ID</TableHead>
-          <TableHead />
-        </TableRow>
-      </TableHeader>
+      <FeedTableHeader idLabel="Podcast ID" nameLabel="Podcast Title" />
       <TableBody>
         {podcasts?.map((podcast, idx: number) => {
           const { podcastTitle, podcastArtwork, podcastLink, podcastId } =

@@ -3,11 +3,9 @@
 import type { ChangeEvent } from "react";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { Check, Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import { SiReddit } from "@icons-pack/react-simple-icons";
-import { toast } from "~/shared/ui/toast-manager";
-import SelectedItemChips from "./selected-item-chips";
 import useSWR, { type KeyedMutator } from "swr";
 
 import type { ZFeedByID, ZFeedSubreddit } from "~/entities/feeds/models";
@@ -28,11 +26,15 @@ import {
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { toast } from "~/shared/ui/toast-manager";
 import formatLargeNumber from "~/shared/utils/format-large-number";
 import formatRedditImageLink from "~/shared/utils/format-reddit-image-link";
 import Log from "~/shared/utils/terminal-logger";
 
 import useFeedStore from "~/stores/feed-store";
+
+import AddItemsButton from "./add-items-button";
+import SelectedItemChips from "./selected-item-chips";
 
 async function getSubreddits(query: string) {
   const response = await fetchApi(`/reddit/search?q=${query}`);
@@ -186,31 +188,12 @@ export default function AddSubredditDialog({
           )}
 
           <div className="flex gap-2 pt-4">
-            <Button
+            <AddItemsButton
+              count={selectedSubreddits.length}
+              isLoading={isLoadingUpdate}
               onClick={handleAddSubreddit}
-              disabled={selectedSubreddits.length === 0 || isLoadingUpdate}
-              className="flex-1"
-            >
-              <div className="flex items-center gap-2">
-                {isLoadingUpdate ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    <p>
-                      Adding {selectedSubreddits.length} Subreddit
-                      {selectedSubreddits.length !== 1 ? "s..." : "..."}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <Check className="mr-2 h-4 w-4" />
-                    <p>
-                      Add {selectedSubreddits.length} Subreddit
-                      {selectedSubreddits.length !== 1 ? "s" : ""}
-                    </p>
-                  </>
-                )}
-              </div>
-            </Button>
+              singularNoun="Subreddit"
+            />
           </div>
         </div>
       </DialogContent>
@@ -286,7 +269,11 @@ function SearchDropdown({
                   </p>
                 </div>
               </div>
-              <Checkbox checked={subredditAlreadySelected(subreddit.id)} tabIndex={-1} aria-hidden="true" />
+              <Checkbox
+                checked={subredditAlreadySelected(subreddit.id)}
+                tabIndex={-1}
+                aria-hidden="true"
+              />
             </div>
           );
         })
