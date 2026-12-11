@@ -38,6 +38,7 @@ export default function FocusDialog({
         id="focus-player"
         className="m-auto bg-transparent backdrop:bg-black/95 backdrop:backdrop-blur-xs"
         ref={dialogRef}
+        aria-label="Focused video player"
       >
         <div className="flex h-full w-180 max-w-full flex-col gap-3 overflow-x-hidden">
           <div className="flex items-center justify-between gap-3">

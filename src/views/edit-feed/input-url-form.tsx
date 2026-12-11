@@ -231,7 +231,7 @@ export default function InputURLForm() {
             e.key === "Enter" && handleSubmit()
           }
         />
-        <p className="text-muted-foreground text-sm">
+        <div className="text-muted-foreground text-sm">
           {videoLink.error ? (
             <p className="text-validation-foreground text-sm">
               {videoLink.error}
@@ -241,7 +241,7 @@ export default function InputURLForm() {
           ) : (
             "Paste the channel URL or enter the channel handle (e.g., @channelname)"
           )}
-        </p>
+        </div>
       </div>
 
       <Button

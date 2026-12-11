@@ -248,7 +248,7 @@ export default function EditFeed({ feedId }: { feedId: string }) {
           ) : savedChannels?.length ? (
             <Link href={`/f/${feedId}`} target="_blank">
               <JustTip label="Visit Feed">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Visit feed">
                   <LinkIcon />
                 </Button>
               </JustTip>

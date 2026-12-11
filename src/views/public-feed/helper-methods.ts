@@ -118,13 +118,12 @@ function getChannels(videos: ZVideoMetadata[]) {
 }
 
 function channelUnique(channels: ChannelTag[]) {
-  const uniqueChannels = [];
-  const _trackhannelIds: string[] = [];
+  const uniqueChannels: ChannelTag[] = [];
+  const seenChannelIds = new Set<string>();
 
-  for (let i = 0; i < channels?.length; i++) {
-    const channel = channels[i];
-    if (!_trackhannelIds.includes(channel.id)) {
-      _trackhannelIds.push(channel.id);
+  for (const channel of channels ?? []) {
+    if (!seenChannelIds.has(channel.id)) {
+      seenChannelIds.add(channel.id);
       uniqueChannels.push(channel);
     }
   }

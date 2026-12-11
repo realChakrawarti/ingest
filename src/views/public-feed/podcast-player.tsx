@@ -57,14 +57,10 @@ export function PodcastPlayer({
     <>
       <Separator />
       <div className="flex items-center gap-4 px-3">
-        <button onClick={backward10} role="button">
-          <RotateCcwIcon className="size-4" />
+        <button onClick={backward10} aria-label="Back 10 seconds">
+          <RotateCcwIcon className="size-4" aria-hidden="true" />
         </button>
-        <button
-          role="button"
-          onClick={togglePlay}
-          aria-label={isPlaying ? "Pause" : "Play"}
-        >
+        <button onClick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"}>
           <div className="">
             {isBuffering ? (
               <Spinner className="size-4" />
@@ -75,8 +71,8 @@ export function PodcastPlayer({
             )}
           </div>
         </button>
-        <button onClick={forward10} role="button">
-          <RotateCwIcon className="size-4" />
+        <button onClick={forward10} aria-label="Forward 10 seconds">
+          <RotateCwIcon className="size-4" aria-hidden="true" />
         </button>
         <div className="flex min-w-0 flex-1 gap-2">
           <span className="text-muted-foreground w-[8ch] text-xs">

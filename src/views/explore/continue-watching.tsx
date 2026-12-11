@@ -22,6 +22,8 @@ export default function ContinueWatching() {
   const watchedPercentage = localUserSettings?.watchedPercentage;
 
   useEffect(() => {
+    let cancelled = false;
+
     const getWatchHistory = async () => {
       const indexedHistory =
         (await indexedDB["history"]
@@ -35,10 +37,17 @@ export default function ContinueWatching() {
           : indexedHistory.filter(
               (item) => item.completed < watchedPercentage
             );
-      setHistory(filteredIndexedHistory);
+
+      if (!cancelled) {
+        setHistory(filteredIndexedHistory);
+      }
     };
 
     getWatchHistory();
+
+    return () => {
+      cancelled = true;
+    };
   }, [watchedPercentage]);
 
   if (history.length) {

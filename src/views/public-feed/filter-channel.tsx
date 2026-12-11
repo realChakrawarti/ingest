@@ -2,7 +2,7 @@
 
 import type { ChannelTag } from "./helper-methods";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 
@@ -67,21 +67,13 @@ export function CurrentActive({
     [searchParams]
   );
   const channelId = params.get("channelId");
-  const [activeFilteredChannel, setActiveFilteredChannel] = useState<
-    ChannelTag | undefined | null
-  >();
-
-  useEffect(() => {
-    if (channelId) {
-      const filterChannel = activeChannels.find(
-        (channel) => channel.id === channelId
-      );
-
-      setActiveFilteredChannel(filterChannel);
-    } else {
-      setActiveFilteredChannel(null);
-    }
-  }, [activeChannels, channelId]);
+  const activeFilteredChannel = useMemo(
+    () =>
+      channelId
+        ? activeChannels.find((channel) => channel.id === channelId)
+        : null,
+    [activeChannels, channelId]
+  );
 
   if (activeFilteredChannel) {
     return (

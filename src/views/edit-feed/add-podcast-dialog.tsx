@@ -8,6 +8,7 @@ import { useParams } from "next/navigation";
 import { Check, Loader2, PodcastIcon, Search } from "lucide-react";
 
 import { toast } from "~/shared/ui/toast-manager";
+import SelectedItemChips from "./selected-item-chips";
 import useSWR from "swr";
 
 import type { ZFeedByID, ZFeedPodcast } from "~/entities/feeds/models";
@@ -17,7 +18,6 @@ import useDebounce from "~/shared/hooks/use-debounce";
 import fetchApi from "~/shared/lib/api/fetch";
 import type { ApiResponse } from "~/shared/lib/next/nx-response";
 import { Avatar, AvatarFallback, AvatarImage } from "~/shared/ui/avatar";
-import { Badge } from "~/shared/ui/badge";
 import { Button } from "~/shared/ui/button";
 import { Checkbox } from "~/shared/ui/checkbox";
 import {
@@ -159,36 +159,16 @@ export default function AddPodcastDialog({
             />
           </div>
 
-          {selectedPodcasts.length > 0 && (
-            <div className="flex max-h-25 flex-wrap gap-2">
-              {selectedPodcasts
-                .toReversed()
-                .slice(0, 3)
-                .map((podcast) => {
-                  return (
-                    <Badge
-                      key={podcast.podcastId}
-                      variant="secondary"
-                      className="bg-primary/60 hover:bg-primary/40 gap-1 font-normal"
-                    >
-                      {podcast.podcastTitle}
-                      <button
-                        type="button"
-                        onClick={() => togglePodcastSelection(podcast)}
-                        className="hover:bg-muted-foreground/20 ml-1 rounded-full p-0.5"
-                      >
-                        ×
-                      </button>
-                    </Badge>
-                  );
-                })}
-              <p className="text-primary">
-                {selectedPodcasts.length - 3 > 0
-                  ? `+${selectedPodcasts.length - 3} more`
-                  : null}
-              </p>
-            </div>
-          )}
+          <SelectedItemChips
+            items={selectedPodcasts}
+            getKey={(podcast) => String(podcast.podcastId)}
+            getLabel={(podcast) => podcast.podcastTitle}
+            getAriaLabel={(podcast) => `Remove ${podcast.podcastTitle}`}
+            onRemove={togglePodcastSelection}
+            reverse
+            maxVisible={3}
+            className="max-h-25"
+          />
 
           <div className="flex gap-2">
             <Button
@@ -266,8 +246,17 @@ function SearchDropdown({
           return (
             <div
               key={podcast.id}
-              className="hover:bg-accent border-border flex cursor-pointer items-start justify-between gap-2 border-b p-3 transition-colors last:border-b-0"
+              role="button"
+              tabIndex={0}
+              aria-pressed={podcastAlreadySelected(podcast.id)}
+              className="hover:bg-accent border-border flex cursor-pointer items-start justify-between gap-2 border-b p-3 text-left transition-colors last:border-b-0"
               onClick={() => togglePodcastSelection(podcast)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  togglePodcastSelection(podcast);
+                }
+              }}
             >
               <div className="flex items-center gap-3">
                 <Avatar className="size-8 rounded-lg">
@@ -313,7 +302,7 @@ function SearchDropdown({
                   </p>
                 </div>
               </div>
-              <Checkbox checked={podcastAlreadySelected(podcast.id)} />
+              <Checkbox checked={podcastAlreadySelected(podcast.id)} tabIndex={-1} aria-hidden="true" />
             </div>
           );
         })

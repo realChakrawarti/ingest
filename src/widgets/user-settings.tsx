@@ -204,10 +204,7 @@ export function UserSettings() {
               Personalize your global experience
             </DialogDescription>
           </DialogHeader>
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="flex flex-col gap-3"
-          >
+          <div className="flex flex-col gap-3">
             <FormElementContainer>
               <Label className="text-primary" htmlFor="sync-id">
                 Sync ID
@@ -389,7 +386,7 @@ export function UserSettings() {
                 )}
               </Button>
             </div>
-          </form>
+          </div>
           <OutLink
             href={`https://github.com/realChakrawarti/ingest/releases/tag/v${appConfig.version}`}
             target="_blank"

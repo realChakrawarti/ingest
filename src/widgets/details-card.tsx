@@ -32,12 +32,12 @@ export default function DetailsCard({ validData, path }: DetailsCardProps) {
         {validData?.thumbnails?.length >= 4 ? (
           <Link prefetch={false} scroll={false} href={path}>
             <div className="grid grid-cols-2 grid-rows-2">
-              {validData.thumbnails.slice(0, 4).map((thumb, index) => (
+              {validData.thumbnails.slice(0, 4).map((thumb) => (
                 <img
                   style={{
                     filter: `grayscale(${localUserSettings?.thumbnailGrayscale ?? 0}%)`,
                   }}
-                  key={index}
+                  key={thumb}
                   className="size-full object-contain"
                   src={thumb}
                   alt="thumbnail"

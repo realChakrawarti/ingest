@@ -1,8 +1,5 @@
-import { Trash2Icon } from "lucide-react";
-
 import type { ZFeedPlaylist } from "~/entities/feeds/models";
 
-import { Button } from "~/shared/ui/button";
 import {
   Table,
   TableBody,
@@ -13,8 +10,7 @@ import {
   TableRow,
 } from "~/shared/ui/table";
 
-import { DeleteModal } from "~/widgets/delete-modal";
-import { OutLink } from "~/widgets/out-link";
+import { FeedItemDeleteButton, FeedItemIdentity } from "./feed-item-cells";
 
 interface PlaylistTableProps {
   playlists: ZFeedPlaylist[];
@@ -58,41 +54,19 @@ export default function PlaylistTable({
               <TableCell>{playlistTitle}</TableCell>
               <TableCell>{playlistId}</TableCell>
               <TableCell>
-                <div className="flex items-center gap-2">
-                  {channelLogo ? (
-                    <img
-                      src={channelLogo}
-                      alt={channelTitle}
-                      className="size-6 rounded-lg"
-                    />
-                  ) : null}
-                  {channelHandle ? (
-                    <OutLink href={`https://www.youtube.com/${channelHandle}`}>
-                      <p>{channelTitle}</p>
-                    </OutLink>
-                  ) : (
-                    <p>{channelTitle}</p>
-                  )}
-                </div>
+                <FeedItemIdentity
+                  imageUrl={channelLogo}
+                  imageAlt={channelTitle}
+                  href={channelHandle ? `https://www.youtube.com/${channelHandle}` : null}
+                  title={channelTitle}
+                />
               </TableCell>
               <TableCell>
-                <DeleteModal
-                  label={
-                    <>
-                      This action cannot be undone. This will permanently remove{" "}
-                      <span className="text-primary">{playlistTitle}</span>{" "}
-                      playlist from the feed?
-                    </>
-                  }
+                <FeedItemDeleteButton
+                  itemTitle={playlistTitle}
+                  itemKind="playlist"
                   onDelete={() => handleDelete(playlistId)}
-                >
-                  <Button variant="outline">
-                    <Trash2Icon
-                      size={24}
-                      className="cursor-pointer text-red-700 hover:text-red-500"
-                    />
-                  </Button>
-                </DeleteModal>
+                />
               </TableCell>
             </TableRow>
           );

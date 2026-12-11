@@ -171,6 +171,21 @@ export default function YoutubePlayer(
     };
   }, [_onStateChange, stopTracking]);
 
+  useEffect(() => {
+    const element = containerRef.current;
+
+    if (!element) {
+      return;
+    }
+
+    const handleActivate = () => {
+      void loadIFrameElement();
+    };
+
+    element.addEventListener("click", handleActivate);
+    return () => element.removeEventListener("click", handleActivate);
+  });
+
   const playerParams = getPlayerParams(
     enableJsApi,
     video.defaultVideoLanguage,
@@ -178,12 +193,7 @@ export default function YoutubePlayer(
   );
 
   return (
-    <div
-      className="relative overflow-hidden"
-      tabIndex={0}
-      ref={containerRef}
-      onClick={loadIFrameElement}
-    >
+    <div className="relative overflow-hidden" ref={containerRef}>
       <YouTubeEmbed
         style={`background-image: url(${video.videoThumbnail}); filter: grayscale(${localUserSettings?.thumbnailGrayscale ?? 0}%);`}
         params={playerParams}

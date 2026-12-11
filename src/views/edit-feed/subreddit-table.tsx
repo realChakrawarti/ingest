@@ -1,8 +1,5 @@
-import { Trash2Icon } from "lucide-react";
-
 import type { ZFeedSubreddit } from "~/entities/feeds/models";
 
-import { Button } from "~/shared/ui/button";
 import {
   Table,
   TableBody,
@@ -13,8 +10,7 @@ import {
   TableRow,
 } from "~/shared/ui/table";
 
-import { DeleteModal } from "~/widgets/delete-modal";
-import { OutLink } from "~/widgets/out-link";
+import { FeedItemDeleteButton, FeedItemIdentity } from "./feed-item-cells";
 
 interface SubredditTableProps {
   subreddits: ZFeedSubreddit[];
@@ -55,44 +51,22 @@ export default function SubredditTable({
             <TableRow key={subredditId}>
               <TableCell>{idx + 1}</TableCell>
               <TableCell>
-                <div className="flex items-center gap-2">
-                  {subredditIcon ? (
-                    <img
-                      src={subredditIcon}
-                      alt={subredditUrl}
-                      className="size-6 rounded-lg"
-                    />
-                  ) : null}
-                  {subredditUrl ? (
-                    <OutLink href={`https://www.reddit.com${subredditUrl}`}>
-                      <p>{subredditTitle}</p>
-                    </OutLink>
-                  ) : (
-                    <p>{subredditTitle}</p>
-                  )}
-                </div>
+                <FeedItemIdentity
+                  imageUrl={subredditIcon}
+                  imageAlt={subredditUrl}
+                  href={subredditUrl ? `https://www.reddit.com${subredditUrl}` : null}
+                  title={subredditTitle}
+                />
               </TableCell>
               <TableCell>
                 r/{subredditName} - ({subredditId})
               </TableCell>
               <TableCell>
-                <DeleteModal
-                  label={
-                    <>
-                      This action cannot be undone. This will permanently remove{" "}
-                      <span className="text-primary">{subredditTitle}</span>{" "}
-                      subreddit from the feed?
-                    </>
-                  }
+                <FeedItemDeleteButton
+                  itemTitle={subredditTitle}
+                  itemKind="subreddit"
                   onDelete={() => handleDelete(subredditId)}
-                >
-                  <Button variant="outline">
-                    <Trash2Icon
-                      size={24}
-                      className="cursor-pointer text-red-700 hover:text-red-500"
-                    />
-                  </Button>
-                </DeleteModal>
+                />
               </TableCell>
             </TableRow>
           );

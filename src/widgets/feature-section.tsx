@@ -91,22 +91,23 @@ export default function FeatureCarousel() {
           className="scrollbar-hide animate-marquee group-hover:animate-pause flex gap-4 overflow-x-auto py-4"
           style={{ msOverflowStyle: "none", scrollbarWidth: "none" }}
         >
-          {[...features, ...features].map((feature, idx) => (
+          {[0, 1].flatMap((copy) =>
+            features.map((feature, index) => (
             <button
               type="button"
-              key={`${feature.title}-${idx}`}
+              key={`${copy}-${feature.title}`}
               className={cn(
                 "flex-none w-fit rounded-2xl transition-all duration-300 ease-out",
                 "border",
                 "pl-1 pr-3 py-2 cursor-pointer",
                 "animate-fade-in-up",
-                activeFeature === idx % features.length &&
+                activeFeature === index &&
                   "ring-2 ring-primary/30 border-primary/50"
               )}
               onMouseLeave={handleMouseLeave}
-              onMouseEnter={() => handleMouseEnter(idx % features.length)}
+              onMouseEnter={() => handleMouseEnter(index)}
               style={{
-                animationDelay: `${(idx % features.length) * 100}ms`,
+                animationDelay: `${index * 100}ms`,
               }}
             >
               {/* Icon and Title inline */}
@@ -114,7 +115,7 @@ export default function FeatureCarousel() {
                 <div
                   className={cn(
                     "rounded-md p-1 transition-all duration-300",
-                    activeFeature === idx % features.length
+                    activeFeature === index
                       ? "animate-pulse-slow"
                       : ""
                   )}
@@ -124,7 +125,8 @@ export default function FeatureCarousel() {
                 <h3 className="text-sm leading-tight">{feature.title}</h3>
               </div>
             </button>
-          ))}
+            ))
+          )}
         </div>
       </div>
 
