@@ -8,7 +8,8 @@
     "release": "standard-version",
     "start": "next start",
     "test": "vitest run",
-    "test:watch": "vitest watch"
+    "test:watch": "vitest watch",
+    "doctor": "bunx react-doctor@latest"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
