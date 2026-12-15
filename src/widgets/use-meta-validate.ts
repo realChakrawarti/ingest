@@ -1,4 +1,4 @@
-import { type ChangeEvent, useLayoutEffect, useState } from "react";
+import { type ChangeEvent, useState } from "react";
 
 import z from "zod";
 
@@ -28,25 +28,30 @@ export function useMetaValidate({
   description?: string;
   isPublic: boolean;
 }) {
-  useLayoutEffect(() => {
-    if (!title || !description) {
-      return;
-    }
-    setMeta({
-      description,
-      isPublic,
-      title,
-    });
-
-    return () => {
-      setMeta(initialState);
-      setMetaError(initialErrorState);
-    };
-  }, [title, description]);
-
   const [meta, setMeta] = useState(initialState);
 
   const [metaError, setMetaError] = useState(initialErrorState);
+
+  const [lastProps, setLastProps] = useState({ title, description, isPublic });
+
+  // Sync server-provided values into the form when they change (e.g. after a
+  // fetch resolves). This is the React-endorsed "adjust state during render"
+  // pattern: compare the incoming props with the previous render's props and
+  // update state synchronously instead of using an effect.
+  if (
+    title !== lastProps.title ||
+    description !== lastProps.description ||
+    isPublic !== lastProps.isPublic
+  ) {
+    setLastProps({ title, description, isPublic });
+    if (title && description) {
+      setMeta({
+        description,
+        isPublic,
+        title,
+      });
+    }
+  }
 
   function resetState() {
     setMeta(initialState);

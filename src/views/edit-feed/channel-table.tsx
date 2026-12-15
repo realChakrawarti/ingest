@@ -1,8 +1,5 @@
-import { Trash2Icon } from "lucide-react";
-
 import type { ZFeedChannel } from "~/entities/feeds/models";
 
-import { Button } from "~/shared/ui/button";
 import {
   Table,
   TableBody,
@@ -13,8 +10,7 @@ import {
   TableRow,
 } from "~/shared/ui/table";
 
-import { DeleteModal } from "~/widgets/delete-modal";
-import { OutLink } from "~/widgets/out-link";
+import { FeedItemDeleteButton, FeedItemIdentity } from "./feed-item-cells";
 
 function ChannelTable({
   channels,
@@ -48,43 +44,20 @@ function ChannelTable({
             <TableRow key={channelId}>
               <TableCell>{idx + 1}</TableCell>
               <TableCell>
-                <div className="flex items-center gap-2">
-                  {channelLogo ? (
-                    <img
-                      src={channelLogo}
-                      alt={channelTitle}
-                      className="size-6 rounded-lg"
-                    />
-                  ) : null}
-
-                  {channelHandle ? (
-                    <OutLink href={`https://www.youtube.com/${channelHandle}`}>
-                      <p>{channelTitle}</p>
-                    </OutLink>
-                  ) : (
-                    <p>{channelTitle}</p>
-                  )}
-                </div>
+                <FeedItemIdentity
+                  imageUrl={channelLogo}
+                  imageAlt={channelTitle}
+                  href={channelHandle ? `https://www.youtube.com/${channelHandle}` : null}
+                  title={channelTitle}
+                />
               </TableCell>
               <TableCell>{channelId}</TableCell>
               <TableCell>
-                <DeleteModal
-                  label={
-                    <>
-                      This action cannot be undone. This will permanently remove{" "}
-                      <span className="text-primary">{channelTitle}</span>{" "}
-                      channel from the feed?
-                    </>
-                  }
+                <FeedItemDeleteButton
+                  itemTitle={channelTitle}
+                  itemKind="channel"
                   onDelete={() => handleDelete(channelId)}
-                >
-                  <Button variant="outline">
-                    <Trash2Icon
-                      size={24}
-                      className="cursor-pointer text-red-700 hover:text-red-500"
-                    />
-                  </Button>
-                </DeleteModal>
+                />
               </TableCell>
             </TableRow>
           );

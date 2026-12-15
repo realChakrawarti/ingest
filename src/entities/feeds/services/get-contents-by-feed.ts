@@ -52,6 +52,13 @@ async function updateChannelLogos(
       const result = await fetch(
         YOUTUBE_CHANNEL_INFORMATION_BY_IDS(channelList, 50)
       );
+
+      if (!result.ok) {
+        throw new Error(
+          `YouTube channel lookup failed with status ${result.status}.`
+        );
+      }
+
       const data = await result.json();
 
       if (data.items.length) {
@@ -326,31 +333,55 @@ async function getPodcastItems(list: ZFeedPodcast[]) {
 
     const podcastResults = await Promise.allSettled(podcastPromises);
 
-    for (const result of podcastResults) {
-      if (result.status === "fulfilled") {
-        const { info, response } = result.value;
-        const podcastItems = await (await response).json();
+    const podcastBodies = await Promise.all(
+      podcastResults.map(async (result) => {
+        if (result.status !== "fulfilled") {
+          return { error: result.reason };
+        }
 
-        if (podcastItems?.items?.length) {
-          const {
-            success,
-            data: parsedPodcastItems,
-            error,
-          } = FeedPodcastItemSchema.array().safeParse(podcastItems?.items);
-          if (success) {
-            const refinedPodcastItems = parsedPodcastItems.map((item) => ({
-              ...item,
-              ...info,
-            }));
-            podcastList.push(...refinedPodcastItems);
-          } else {
-            Log.fail(error);
+        const { info, response } = result.value;
+
+        try {
+          const resolved = await response;
+
+          if (!resolved.ok) {
+            throw new Error(
+              `Podcast request failed with status ${resolved.status}.`
+            );
           }
+
+          return { info, podcastItems: await resolved.json() };
+        } catch (err) {
+          return { error: err };
+        }
+      })
+    );
+
+    for (const entry of podcastBodies) {
+      if ("error" in entry) {
+        Log.fail(entry.error);
+        continue;
+      }
+
+      const { info, podcastItems } = entry;
+
+      if (podcastItems?.items?.length) {
+        const {
+          success,
+          data: parsedPodcastItems,
+          error,
+        } = FeedPodcastItemSchema.array().safeParse(podcastItems?.items);
+        if (success) {
+          const refinedPodcastItems = parsedPodcastItems.map((item) => ({
+            ...item,
+            ...info,
+          }));
+          podcastList.push(...refinedPodcastItems);
         } else {
-          Log.warn("No podcast items found.");
+          Log.fail(error);
         }
       } else {
-        Log.fail(result.reason);
+        Log.warn("No podcast items found.");
       }
     }
   } catch (err) {
@@ -366,14 +397,19 @@ async function getSubredditPosts(list: ZFeedSubreddit[]) {
   const postList: ZFeedSubredditPost[] = [];
   try {
     const postPromises = list.map(async (item) => {
-      const headers = redditRequestHeaders();
-      headers.set("Authorization", `Bearer ${accessToken}`);
+      const headers = redditRequestHeaders(accessToken);
 
       return fetch(SUBREDDIT_POSTS_HOT(item.subredditName), {
         headers: headers,
       })
-        .then((data) => {
-          return data.json();
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(
+              `Reddit request failed with status ${response.status}.`
+            );
+          }
+
+          return response.json();
         })
         .catch((err) => Log.fail(err));
     });
@@ -453,7 +489,15 @@ async function getVideosFromFeedItem(playlistId: string, channelLogo: string) {
   try {
     const result = await fetch(
       YOUTUBE_CHANNEL_PLAYLIST_VIDEOS(playlistId, appConfig.feedVideoLimit)
-    ).then((data) => data.json());
+    ).then((response) => {
+      if (!response.ok) {
+        throw new Error(
+          `YouTube playlist request failed with status ${response.status}.`
+        );
+      }
+
+      return response.json();
+    });
 
     const currentTime = Date.now();
     const playlistVideoItems = result.items;
@@ -529,8 +573,19 @@ async function addVideoMetaInformation(videoIds: string[]) {
 
   const results = await Promise.all(videoPromises);
 
-  for (const result of results) {
-    const data = await result.json();
+  const videoBodies = await Promise.all(
+    results.map(async (result) => {
+      if (!result.ok) {
+        throw new Error(
+          `YouTube videos request failed with status ${result.status}.`
+        );
+      }
+
+      return result.json();
+    })
+  );
+
+  for (const data of videoBodies) {
     data.items.forEach((item: any) => {
       const videoContentInfo = {
         defaultVideoLanguage: item.snippet.defaultAudioLanguage ?? "",

@@ -1,10 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { Lightbulb, Moon, Palette, Sun } from "lucide-react";
 
 import { useTheme } from "next-themes";
 
+import {
+  applyThemeAccent,
+  getStoredThemeAccent,
+} from "~/shared/theme/theme-accent-utils";
 import { Button } from "~/shared/ui/button";
 import {
   Dialog,
@@ -17,7 +27,6 @@ import {
 import {
   DEFAULT_OKLCH_COLOR,
   formatOklch,
-  getAccentForeground,
   getMaxChroma,
   normalizeHue,
   parseOklch,
@@ -238,6 +247,32 @@ function normalizeWheelHue(deltaX: number, deltaY: number) {
   return (angle + 90 + 360) % 360;
 }
 
+// next-themes resolves the theme by toggling the `dark`/`light` class on
+// <html>, so the class is the synchronously readable source of truth. The
+// storage event covers theme changes made in other tabs.
+function subscribeToThemeClass(onStoreChange: () => void) {
+  const observer = new MutationObserver(onStoreChange);
+
+  observer.observe(document.documentElement, {
+    attributeFilter: ["class"],
+    attributes: true,
+  });
+  window.addEventListener("storage", onStoreChange);
+
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("storage", onStoreChange);
+  };
+}
+
+function getThemeClassSnapshot(): boolean | null {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeClassSnapshot(): boolean | null {
+  return null;
+}
+
 export default function ThemeColorPicker() {
   const { resolvedTheme, setTheme } = useTheme();
   const [color, setColor] = useState<OklchColor>(DEFAULT_COLOR);
@@ -247,15 +282,11 @@ export default function ThemeColorPicker() {
   const recentColorsRef = useRef<string[]>([]);
 
   useEffect(() => {
+    const storedColor = getStoredThemeAccent();
+    colorRef.current = storedColor;
+    setColor(storedColor);
+
     try {
-      const storedColor = window.localStorage.getItem(THEME_ACCENT_STORAGE_KEY);
-      const parsedColor = storedColor ? parseOklch(storedColor) : null;
-
-      if (parsedColor) {
-        colorRef.current = parsedColor;
-        setColor(parsedColor);
-      }
-
       const storedRecentColors = window.localStorage.getItem(
         RECENT_THEME_COLORS_STORAGE_KEY
       );
@@ -282,60 +313,19 @@ export default function ThemeColorPicker() {
   }, []);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const previousAccent = root.style.getPropertyValue("--theme-accent");
-    const previousForeground = root.style.getPropertyValue(
-      "--theme-accent-foreground"
-    );
-    const previousThemeAttribute = root.getAttribute("data-theme-accent");
-
-    root.setAttribute("data-theme-accent", "true");
-
-    return () => {
-      if (previousAccent) {
-        root.style.setProperty("--theme-accent", previousAccent);
-      } else {
-        root.style.removeProperty("--theme-accent");
-      }
-
-      if (previousForeground) {
-        root.style.setProperty("--theme-accent-foreground", previousForeground);
-      } else {
-        root.style.removeProperty("--theme-accent-foreground");
-      }
-
-      if (previousThemeAttribute === null) {
-        root.removeAttribute("data-theme-accent");
-      } else {
-        root.setAttribute("data-theme-accent", previousThemeAttribute);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
     if (!ready) {
       return;
     }
 
-    const root = document.documentElement;
-    root.style.setProperty("--theme-accent", formatOklch(color));
-    root.style.setProperty(
-      "--theme-accent-foreground",
-      getAccentForeground(color)
-    );
+    applyThemeAccent(color);
   }, [color, ready]);
 
   const updateColor = useCallback((nextColor: OklchColor) => {
     const formattedColor = formatOklch(nextColor);
-    const root = document.documentElement;
 
     colorRef.current = nextColor;
     setColor(nextColor);
-    root.style.setProperty("--theme-accent", formattedColor);
-    root.style.setProperty(
-      "--theme-accent-foreground",
-      getAccentForeground(nextColor)
-    );
+    applyThemeAccent(nextColor);
 
     try {
       window.localStorage.setItem(THEME_ACCENT_STORAGE_KEY, formattedColor);
@@ -375,6 +365,22 @@ export default function ThemeColorPicker() {
     ),
   ];
 
+  // The resolved theme is only known on the client. useSyncExternalStore
+  // keeps the server and hydration renders identical (neutral label) and
+  // updates the label right after hydration without a mounted state flag.
+  const isDarkTheme = useSyncExternalStore(
+    subscribeToThemeClass,
+    getThemeClassSnapshot,
+    getServerThemeClassSnapshot
+  );
+
+  const themeToggleLabel =
+    isDarkTheme === null
+      ? "Toggle theme"
+      : isDarkTheme
+        ? "Switch to light mode"
+        : "Switch to dark mode";
+
   return (
     <Dialog>
       <div className="flex w-full items-center gap-1">
@@ -395,16 +401,8 @@ export default function ThemeColorPicker() {
           type="button"
           variant="ghost"
           size="icon"
-          aria-label={
-            resolvedTheme === "dark"
-              ? "Switch to light mode"
-              : "Switch to dark mode"
-          }
-          title={
-            resolvedTheme === "dark"
-              ? "Switch to light mode"
-              : "Switch to dark mode"
-          }
+          aria-label={themeToggleLabel}
+          title={themeToggleLabel}
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
         >
           <Lightbulb className="size-4" />

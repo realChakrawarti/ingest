@@ -78,7 +78,7 @@ export default function FAQSection() {
           {faqs.map((faq, idx) => (
             <AccordionItem
               className="transition-colors"
-              key={`${faq.question}-${idx}`}
+              key={faq.question}
               value={`faq-${idx}`}
             >
               <AccordionTrigger>{faq.question}</AccordionTrigger>

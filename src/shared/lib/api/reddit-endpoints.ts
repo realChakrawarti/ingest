@@ -3,10 +3,14 @@ import appConfig from "~/shared/app-config";
 // Refer: https://github.com/reddit-archive/reddit/wiki/OAuth2#application-only-oauth
 const RedditUserAgent = `web:ingest.${appConfig.domain}:v${appConfig.version} (by /u/CURVX)`;
 
-export function redditRequestHeaders(): Headers {
+export function redditRequestHeaders(accessToken?: string): Headers {
   const headers = new Headers();
   headers.set("User-Agent", RedditUserAgent);
   headers.set("Accept", "application/json");
+
+  if (accessToken) {
+    headers.set("Authorization", `Bearer ${accessToken}`);
+  }
 
   return headers;
 }
@@ -33,6 +37,12 @@ export default async function getRedditAccessToken() {
     headers: headers,
     method: "POST",
   });
+
+  if (!result.ok) {
+    throw new Error(
+      `Reddit access token request failed with status ${result.status}.`
+    );
+  }
 
   const data = await result.json();
 

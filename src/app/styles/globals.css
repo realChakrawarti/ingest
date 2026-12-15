@@ -340,7 +340,8 @@
 }
 
 /*
-  The accent picker is mounted application-wide. It sets --theme-accent on
+  The accent is applied application-wide by the ThemeAccent component
+  (mounted at the root). It sets --theme-accent on
   the root element, and these variables derive the complete light or dark
   palette from that single OKLCH color.
 */

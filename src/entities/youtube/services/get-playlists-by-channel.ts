@@ -22,6 +22,13 @@ async function getAllPlaylists(channelId: string, data: any, playlists: any[]) {
     const response = await fetch(
       YOUTUBE_CHANNEL_PLAYLISTS(channelId, pageToken)
     );
+
+    if (!response.ok) {
+      throw new Error(
+        `YouTube playlists request failed with status ${response.status}.`
+      );
+    }
+
     const result = await response.json();
     // TODO: Make this compliant with the rule
     playlists = [...playlists, ...result.items];
@@ -52,6 +59,13 @@ async function getAllPlaylists(channelId: string, data: any, playlists: any[]) {
  */
 export async function getPlaylistsByChannel(channelId: string) {
   const response = await fetch(YOUTUBE_CHANNEL_PLAYLISTS(channelId));
+
+  if (!response.ok) {
+    throw new Error(
+      `YouTube playlists request failed with status ${response.status}.`
+    );
+  }
+
   const firstPageData = await response.json();
   if (response.status === 200) {
     const playlistItems = firstPageData.items;

@@ -7,7 +7,7 @@ import * as React from "react";
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 
-import { toggleVariants } from "~/shared/ui/toggle";
+import { toggleVariants } from "~/shared/ui/toggle-variants";
 
 import { cn } from "../utils/tailwind-merge";
 
@@ -26,17 +26,21 @@ const ToggleGroup = ({
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive> &
-  VariantProps<typeof toggleVariants>) => (
-  <ToggleGroupPrimitive
-    ref={ref}
-    className={cn("flex items-center justify-center gap-1", className)}
-    {...props}
-  >
-    <ToggleGroupContext.Provider value={{ size, variant }}>
-      {children}
-    </ToggleGroupContext.Provider>
-  </ToggleGroupPrimitive>
-);
+  VariantProps<typeof toggleVariants>) => {
+  const contextValue = React.useMemo(() => ({ size, variant }), [size, variant]);
+
+  return (
+    <ToggleGroupPrimitive
+      ref={ref}
+      className={cn("flex items-center justify-center gap-1", className)}
+      {...props}
+    >
+      <ToggleGroupContext.Provider value={contextValue}>
+        {children}
+      </ToggleGroupContext.Provider>
+    </ToggleGroupPrimitive>
+  );
+};
 
 ToggleGroup.displayName = "ToggleGroup";
 

@@ -8,7 +8,8 @@
     "release": "standard-version",
     "start": "next start",
     "test": "vitest run",
-    "test:watch": "vitest watch"
+    "test:watch": "vitest watch",
+    "doctor": "bunx react-doctor@latest"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -16,7 +17,7 @@
     "@google-analytics/data": "^4.12.0",
     "@icons-pack/react-simple-icons": "^13.16.0",
     "@next/third-parties": "16.5.0",
-    "@sentry/nextjs": "^10.32.1",
+    "@sentry/nextjs": "^10.78.0",
     "@tanstack/react-hotkeys": "^0.10.0",
     "@use-gesture/react": "^10.3.1",
     "canvas-confetti": "^1.9.3",

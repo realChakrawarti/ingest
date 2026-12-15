@@ -14,9 +14,10 @@ type ContextParams = {
 };
 
 export async function GET(_request: NextRequest, ctx: ContextParams) {
-  const { feedId } = await ctx.params;
-
-  const userId = await getUserIdHeader();
+  const [{ feedId }, userId] = await Promise.all([
+    ctx.params,
+    getUserIdHeader(),
+  ]);
   const result = await getFeedById(feedId, userId);
 
   if (result.success) {

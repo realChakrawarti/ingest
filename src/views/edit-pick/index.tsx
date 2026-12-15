@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import useSWR from "swr";
 
 import type { ZPickByID } from "~/entities/picks/models";

@@ -47,10 +47,11 @@ export default function BadgeScroll({ queryParam, values }: BadgeScrollProps) {
       scrollContainer.addEventListener("scroll", checkScrollButtons);
 
       // Initial check after content loads
-      setTimeout(checkScrollButtons, 100);
+      const scrollButtonTimer = setTimeout(checkScrollButtons, 100);
 
       return () => {
         scrollContainer.removeEventListener("scroll", checkScrollButtons);
+        clearTimeout(scrollButtonTimer);
       };
     }
   }, []);

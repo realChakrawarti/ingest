@@ -3,8 +3,10 @@
 import {
   createContext,
   type PropsWithChildren,
+  useCallback,
   useContext,
   useLayoutEffect,
+  useMemo,
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
@@ -17,7 +19,7 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import fetchApi from "~/shared/lib/api/fetch";
 import { Routes } from "~/shared/lib/constants";
@@ -69,39 +71,44 @@ export default function AuthContextProvider({ children }: PropsWithChildren) {
     };
   }, []);
 
-  async function authenticateWith(
-    provider: GoogleAuthProvider | GithubAuthProvider
-  ) {
-    try {
-      setLoading(true);
-      const response = await signInWithPopup(client.auth, provider);
-      const user = response.user;
-      if (user) {
-        const userToken = await user.getIdToken();
-        await fetchApi("/users", {
-          body: JSON.stringify({ token: userToken }),
-          method: "POST",
-        });
-        toast(`You have logged in successfully.`);
-        router.push(Routes.DASHBOARD);
+  const authenticateWith = useCallback(
+    async (provider: GoogleAuthProvider | GithubAuthProvider) => {
+      try {
+        setLoading(true);
+        const response = await signInWithPopup(client.auth, provider);
+        const user = response.user;
+        if (user) {
+          const userToken = await user.getIdToken();
+          await fetchApi("/users", {
+            body: JSON.stringify({ token: userToken }),
+            method: "POST",
+          });
+          toast(`You have logged in successfully.`);
+          router.push(Routes.DASHBOARD);
+        }
+      } catch (err) {
+        Log.fail(JSON.stringify(err));
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      Log.fail(JSON.stringify(err));
-      setLoading(false);
-    }
-  }
+    },
+    [router]
+  );
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     signOut(client.auth);
-    await fetchApi("/logout");
+    await fetchApi("/logout", { method: "POST" });
     toast("You have logged out successfully.");
     router.push(Routes.ROOT);
-  };
+  }, [router]);
+
+  const userContextValue = useMemo(
+    () => ({ authenticateWith, loading, logout, user: userState }),
+    [authenticateWith, loading, logout, userState]
+  );
 
   return (
-    <AuthContext.Provider
-      value={{ authenticateWith, loading, logout, user: userState }}
-    >
+    <AuthContext.Provider value={userContextValue}>
       {children}
     </AuthContext.Provider>
   );

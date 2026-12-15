@@ -7,8 +7,10 @@ import { NxResponse } from "~/shared/lib/next/nx-response";
 import Log from "~/shared/utils/terminal-logger";
 
 export async function DELETE(request: NextRequest) {
-  const userId = await getUserIdHeader();
-  const body = await request.json();
+  const [userId, body] = await Promise.all([
+    getUserIdHeader(),
+    request.json(),
+  ]);
 
   const syncId = body?.syncId;
 

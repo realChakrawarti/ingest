@@ -5,6 +5,13 @@ import { YOUTUBE_VIDEO_DATA } from "~/shared/lib/api/youtube-endpoints";
 // TODO: Parse only the data required and sent it down
 export async function getVideoDetails(videoIdParam: string) {
   const response = await fetch(YOUTUBE_VIDEO_DATA(videoIdParam));
+
+  if (!response.ok) {
+    throw new Error(
+      `YouTube video request failed with status ${response.status}.`
+    );
+  }
+
   const result = await response.json();
 
   const videoData = result.items[0].snippet;

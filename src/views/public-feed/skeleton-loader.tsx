@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Skeleton } from "~/shared/ui/skeleton";
 
 import GridContainer from "~/widgets/grid-container";
+import YouTubeSkeletonCard from "~/widgets/youtube/youtube-skeleton-card";
 export default function FeedLoadingSkeleton() {
   return (
     <div className="space-y-4 pt-7 pb-6">
@@ -52,23 +53,5 @@ function VideoSection({ children }: { children: ReactNode[] }) {
       </div>
       <GridContainer>{children}</GridContainer>
     </section>
-  );
-}
-function YouTubeSkeletonCard() {
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-lg">
-        <Skeleton className="relative aspect-video overflow-hidden" />
-        <div className="p-3">
-          <div className="flex gap-3">
-            <Skeleton className="size-9 rounded-lg" />
-            <div className="flex-1 space-y-1">
-              <Skeleton className="h-4 w-[60%] pr-6" />
-              <Skeleton className="h-4 w-full" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }

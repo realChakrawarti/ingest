@@ -19,12 +19,22 @@ export async function GET(request: NextRequest) {
   }
   const accessToken = await getRedditAccessToken();
 
-  const headers = redditRequestHeaders();
-  headers.set("Authorization", `Bearer ${accessToken}`);
+  const headers = redditRequestHeaders(accessToken);
 
   const response = await fetch(SUBREDDIT_SEARCH(queryParam), {
     headers: headers,
   });
+
+  if (!response.ok) {
+    return NxResponse.fail(
+      "Unable to search Reddit.",
+      {
+        code: "REDDIT_SEARCH_FAILED",
+        details: `Reddit responded with status ${response.status}.`,
+      },
+      Status.BadGateway
+    );
+  }
 
   const data = await response.json();
 

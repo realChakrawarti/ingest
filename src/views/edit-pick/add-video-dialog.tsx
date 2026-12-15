@@ -13,7 +13,7 @@ import {
   DialogTrigger,
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
 type VideoLink = {

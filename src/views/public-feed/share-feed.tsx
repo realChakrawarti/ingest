@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CopyIcon, ShareIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import appConfig from "~/shared/app-config";
 import { Button } from "~/shared/ui/button";
@@ -47,11 +47,17 @@ export default function ShareFeed({
     }
   };
 
+  const [canShare, setCanShare] = useState(false);
+
   // Firefox doesn't support it yet, 23-11-2024
-  if (
-    typeof window.navigator.canShare === "function" &&
-    window.navigator.canShare(shareData)
-  ) {
+  useEffect(() => {
+    setCanShare(
+      typeof window.navigator.canShare === "function" &&
+        window.navigator.canShare(shareData)
+    );
+  }, [shareData]);
+
+  if (canShare) {
     return (
       <Button
         variant="outline"

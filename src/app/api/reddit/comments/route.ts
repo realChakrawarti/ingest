@@ -20,8 +20,7 @@ export async function GET(request: NextRequest) {
   }
   const accessToken = await getRedditAccessToken();
 
-  const headers = redditRequestHeaders();
-  headers.set("Authorization", `Bearer ${accessToken}`);
+  const headers = redditRequestHeaders(accessToken);
 
   const response = await fetch(
     SUBREDDIT_POST_COMMENTS_TOP(subredditParam, postIdParam),
@@ -29,6 +28,17 @@ export async function GET(request: NextRequest) {
       headers: headers,
     }
   );
+
+  if (!response.ok) {
+    return NxResponse.fail(
+      "Unable to fetch comments from Reddit.",
+      {
+        code: "REDDIT_COMMENTS_FAILED",
+        details: `Reddit responded with status ${response.status}.`,
+      },
+      Status.BadGateway
+    );
+  }
 
   const data = await response.json();
 

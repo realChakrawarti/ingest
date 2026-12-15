@@ -1,6 +1,6 @@
 import { ArchiveIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import useSWR from "swr";
 
 import appConfig from "~/shared/app-config";

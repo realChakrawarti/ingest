@@ -1,25 +1,27 @@
 import type { KeyedMutator } from "swr";
 
-import { type ChangeEvent, useEffect, useState } from "react";
+import { type ChangeEvent, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
-import { Check, Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import Fuse from "fuse.js";
-import { toast } from "~/shared/ui/toast";
 
 import type { ZFeedByID, ZFeedPlaylist } from "~/entities/feeds/models";
 import type { ChannelPlaylist } from "~/entities/youtube/models";
 
 import fetchApi from "~/shared/lib/api/fetch";
 import type { ApiResponse } from "~/shared/lib/next/nx-response";
-import { Badge } from "~/shared/ui/badge";
 import { Button } from "~/shared/ui/button";
 import { Checkbox } from "~/shared/ui/checkbox";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
 import useFeedStore from "~/stores/feed-store";
+
+import AddItemsButton from "./add-items-button";
+import SelectedItemChips from "./selected-item-chips";
 
 export default function PlaylistSelectionForm({
   revalidateFeed,
@@ -113,17 +115,16 @@ export default function PlaylistSelectionForm({
     }
   };
 
-  const [fuse, setFuse] = useState<Fuse<ChannelPlaylist> | null>(null);
-
-  useEffect(() => {
-    if (channelPlaylists) {
-      const fuseInstance = new Fuse(channelPlaylists, {
-        keys: ["playlistTitle", "playlistDescription"],
-        threshold: 0.4,
-      });
-      setFuse(fuseInstance);
-    }
-  }, [channelPlaylists]);
+  const fuse = useMemo(
+    () =>
+      channelPlaylists
+        ? new Fuse(channelPlaylists, {
+            keys: ["playlistTitle", "playlistDescription"],
+            threshold: 0.4,
+          })
+        : null,
+    [channelPlaylists]
+  );
 
   return (
     <div className="space-y-4">
@@ -147,28 +148,13 @@ export default function PlaylistSelectionForm({
         )}
       </div>
 
-      {selectedPlaylists.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {selectedPlaylists.map((playlist) => {
-            return (
-              <Badge
-                key={playlist.playlistId}
-                variant="secondary"
-                className="bg-primary/60 hover:bg-primary/40 gap-1 font-normal"
-              >
-                {playlist.playlistTitle}
-                <button
-                  type="button"
-                  onClick={() => togglePlaylistSelection(playlist)}
-                  className="hover:bg-muted-foreground/20 ml-1 rounded-full p-0.5"
-                >
-                  ×
-                </button>
-              </Badge>
-            );
-          })}
-        </div>
-      )}
+      <SelectedItemChips
+        items={selectedPlaylists}
+        getKey={(playlist) => String(playlist.playlistId)}
+        getLabel={(playlist) => playlist.playlistTitle}
+        getAriaLabel={(playlist) => `Remove ${playlist.playlistTitle}`}
+        onRemove={togglePlaylistSelection}
+      />
 
       <Separator />
 
@@ -198,31 +184,12 @@ export default function PlaylistSelectionForm({
         >
           Back
         </Button>
-        <Button
+        <AddItemsButton
+          count={selectedPlaylists.length}
+          isLoading={isLoading}
           onClick={handleAddPlaylists}
-          disabled={selectedPlaylists.length === 0 || isLoading}
-          className="flex-1"
-        >
-          <div className="flex items-center gap-2">
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                <p>
-                  Adding {selectedPlaylists.length} Playlist
-                  {selectedPlaylists.length !== 1 ? "s..." : "..."}
-                </p>
-              </>
-            ) : (
-              <>
-                <Check className="mr-2 h-4 w-4" />
-                <p>
-                  Add {selectedPlaylists.length} Playlist
-                  {selectedPlaylists.length !== 1 ? "s" : ""}
-                </p>
-              </>
-            )}
-          </div>
-        </Button>
+          singularNoun="Playlist"
+        />
       </div>
     </div>
   );
@@ -242,10 +209,23 @@ function PlaylistItemCheckbox({
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-pressed={playlistAlreadySelected(playlist.playlistId)}
       className="hover:bg-muted/50 flex cursor-pointer items-center space-x-3 rounded-lg border p-3"
       onClick={() => togglePlaylistSelection(playlist)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          togglePlaylistSelection(playlist);
+        }
+      }}
     >
-      <Checkbox checked={playlistAlreadySelected(playlist.playlistId)} />
+      <Checkbox
+        checked={playlistAlreadySelected(playlist.playlistId)}
+        tabIndex={-1}
+        aria-hidden="true"
+      />
       <div className="min-w-0 flex-1">
         <div className="font-medium">{playlist.playlistTitle}</div>
         <div className="text-muted-foreground text-sm">

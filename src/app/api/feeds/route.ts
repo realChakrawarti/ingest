@@ -31,9 +31,10 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const userId = await getUserIdHeader();
-
-  const body = await request.json();
+  const [userId, body] = await Promise.all([
+    getUserIdHeader(),
+    request.json(),
+  ]);
 
   const { success, error, data } = FeedMetaSchema.omit({
     lastUpdatedAt: true,

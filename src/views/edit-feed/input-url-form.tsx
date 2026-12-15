@@ -1,7 +1,6 @@
 import {
   type ChangeEvent,
   type KeyboardEvent,
-  useEffect,
   useState,
 } from "react";
 import { Loader2 } from "lucide-react";
@@ -14,7 +13,7 @@ import { Button } from "~/shared/ui/button";
 import { Checkbox } from "~/shared/ui/checkbox";
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
 import useFeedStore from "~/stores/feed-store";
@@ -117,9 +116,10 @@ export default function InputURLForm() {
     }
   };
 
-  function validateLink(inputValue: string) {
-    const mode = inputMode;
-
+  function validateLink(
+    inputValue: string,
+    mode: "video" | "channel" = inputMode
+  ) {
     if (
       mode === "video" &&
       inputValue &&
@@ -159,11 +159,9 @@ export default function InputURLForm() {
 
   const handleCheckboxChange = (mode: "video" | "channel") => {
     setInputMode(mode);
+    validateLink(videoLink.link, mode);
   };
 
-  useEffect(() => {
-    validateLink(videoLink.link);
-  }, [inputMode]);
 
   return (
     <div className="space-y-4">
@@ -233,7 +231,7 @@ export default function InputURLForm() {
             e.key === "Enter" && handleSubmit()
           }
         />
-        <p className="text-muted-foreground text-sm">
+        <div className="text-muted-foreground text-sm">
           {videoLink.error ? (
             <p className="text-validation-foreground text-sm">
               {videoLink.error}
@@ -243,7 +241,7 @@ export default function InputURLForm() {
           ) : (
             "Paste the channel URL or enter the channel handle (e.g., @channelname)"
           )}
-        </p>
+        </div>
       </div>
 
       <Button

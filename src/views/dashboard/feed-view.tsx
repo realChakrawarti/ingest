@@ -2,7 +2,7 @@
 
 import { BookOpenIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import useSWR from "swr";
 
 import type { ZFeedByUser } from "~/entities/feeds/models";

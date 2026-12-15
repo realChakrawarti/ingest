@@ -22,7 +22,14 @@ export function GitHubStargazer({
 }: StargazerProps) {
   const { data, isLoading } = useSWR(
     `https://api.github.com/repos/${owner}/${repo}`,
-    (url) => fetch(url).then((res) => res.json()),
+    (url) =>
+      fetch(url).then((res) => {
+        if (!res.ok) {
+          throw new Error(`GitHub request failed with status ${res.status}.`);
+        }
+
+        return res.json();
+      }),
     {
       refreshInterval: 10 * 60 * 1000, // 10 minutes
       revalidateOnFocus: false,

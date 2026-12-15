@@ -3,10 +3,9 @@
 import type { ChangeEvent } from "react";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { Check, Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import { SiReddit } from "@icons-pack/react-simple-icons";
-import { toast } from "~/shared/ui/toast";
 import useSWR, { type KeyedMutator } from "swr";
 
 import type { ZFeedByID, ZFeedSubreddit } from "~/entities/feeds/models";
@@ -27,11 +26,15 @@ import {
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { toast } from "~/shared/ui/toast-manager";
 import formatLargeNumber from "~/shared/utils/format-large-number";
 import formatRedditImageLink from "~/shared/utils/format-reddit-image-link";
 import Log from "~/shared/utils/terminal-logger";
 
 import useFeedStore from "~/stores/feed-store";
+
+import AddItemsButton from "./add-items-button";
+import SelectedItemChips from "./selected-item-chips";
 
 async function getSubreddits(query: string) {
   const response = await fetchApi(`/reddit/search?q=${query}`);
@@ -158,28 +161,14 @@ export default function AddSubredditDialog({
             />
           </div>
 
-          {selectedSubreddits.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {selectedSubreddits.map((subreddit) => {
-                return (
-                  <Badge
-                    key={subreddit.subredditId}
-                    variant="secondary"
-                    className="bg-secondary hover:bg-primary/40 gap-1 font-normal"
-                  >
-                    r/{subreddit.subredditName}
-                    <button
-                      type="button"
-                      onClick={() => toggleSubredditSelection(subreddit)}
-                      className="hover:bg-muted-foreground/20 ml-1 rounded-full p-0.5"
-                    >
-                      ×
-                    </button>
-                  </Badge>
-                );
-              })}
-            </div>
-          )}
+          <SelectedItemChips
+            items={selectedSubreddits}
+            getKey={(subreddit) => String(subreddit.subredditId)}
+            getLabel={(subreddit) => `r/${subreddit.subredditName}`}
+            getAriaLabel={(subreddit) => `Remove r/${subreddit.subredditName}`}
+            onRemove={toggleSubredditSelection}
+            tone="secondary"
+          />
 
           <Separator />
 
@@ -199,31 +188,12 @@ export default function AddSubredditDialog({
           )}
 
           <div className="flex gap-2 pt-4">
-            <Button
+            <AddItemsButton
+              count={selectedSubreddits.length}
+              isLoading={isLoadingUpdate}
               onClick={handleAddSubreddit}
-              disabled={selectedSubreddits.length === 0 || isLoadingUpdate}
-              className="flex-1"
-            >
-              <div className="flex items-center gap-2">
-                {isLoadingUpdate ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    <p>
-                      Adding {selectedSubreddits.length} Subreddit
-                      {selectedSubreddits.length !== 1 ? "s..." : "..."}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <Check className="mr-2 h-4 w-4" />
-                    <p>
-                      Add {selectedSubreddits.length} Subreddit
-                      {selectedSubreddits.length !== 1 ? "s" : ""}
-                    </p>
-                  </>
-                )}
-              </div>
-            </Button>
+              singularNoun="Subreddit"
+            />
           </div>
         </div>
       </DialogContent>
@@ -257,8 +227,17 @@ function SearchDropdown({
           return (
             <div
               key={subreddit.id}
-              className="hover:bg-accent border-border flex cursor-pointer items-start justify-between gap-2 border-b p-3 transition-colors last:border-b-0"
+              role="button"
+              tabIndex={0}
+              aria-pressed={subredditAlreadySelected(subreddit.id)}
+              className="hover:bg-accent border-border flex cursor-pointer items-start justify-between gap-2 border-b p-3 text-left transition-colors last:border-b-0"
               onClick={() => toggleSubredditSelection(subreddit)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  toggleSubredditSelection(subreddit);
+                }
+              }}
             >
               <div className="flex items-center gap-3">
                 <Avatar className="size-8 rounded-lg">
@@ -290,7 +269,11 @@ function SearchDropdown({
                   </p>
                 </div>
               </div>
-              <Checkbox checked={subredditAlreadySelected(subreddit.id)} />
+              <Checkbox
+                checked={subredditAlreadySelected(subreddit.id)}
+                tabIndex={-1}
+                aria-hidden="true"
+              />
             </div>
           );
         })

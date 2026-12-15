@@ -42,6 +42,12 @@ export function PostCard({
       tabIndex={0}
       key={post.postId}
       onClick={handleOpenSheet}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleOpenSheet();
+        }
+      }}
       className="group/card-item hover-lift shadow-primary/20 clickable flex max-h-64 min-h-32 min-w-full flex-col gap-3 border py-3 shadow"
     >
       <div className="flex items-center justify-between px-3 text-xs">
