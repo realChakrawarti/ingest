@@ -2,7 +2,6 @@
 
 import { BookOpenIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast-manager";
 import useSWR from "swr";
 
 import type { ZFeedByUser } from "~/entities/feeds/models";
@@ -10,6 +9,8 @@ import type { ZFeedByUser } from "~/entities/feeds/models";
 import appConfig from "~/shared/app-config";
 import fetchApi from "~/shared/lib/api/fetch";
 import { Badge } from "~/shared/ui/badge";
+import { HighlightText } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 import { getTimeDifference } from "~/shared/utils/time-diff";
 
@@ -36,8 +37,31 @@ export default function FeedView() {
         const result = await fetchApi(`/feeds/${feedId}/delete`, {
           method: "DELETE",
         });
-        mutate();
-        toast(result.message);
+        const feedTitle = feedsData?.find((feed) => feed.id === feedId)?.title;
+
+        if (result.success) {
+          mutate();
+          toast(
+            feedTitle ? (
+              <>
+                <HighlightText>{feedTitle}</HighlightText> deleted successfully.
+              </>
+            ) : (
+              result.message
+            )
+          );
+        } else {
+          toast(
+            feedTitle ? (
+              <>
+                Unable to delete <HighlightText>{feedTitle}</HighlightText>.
+              </>
+            ) : (
+              result.message
+            ),
+            feedTitle ? { description: result.message } : {}
+          );
+        }
       } catch (err) {
         Log.fail(err);
       }

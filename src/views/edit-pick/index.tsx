@@ -1,6 +1,5 @@
 "use client";
 
-import { toast } from "~/shared/ui/toast-manager";
 import useSWR from "swr";
 
 import type { ZPickByID } from "~/entities/picks/models";
@@ -8,6 +7,8 @@ import type { ZPickByID } from "~/entities/picks/models";
 import fetchApi from "~/shared/lib/api/fetch";
 import { Badge } from "~/shared/ui/badge";
 import { Separator } from "~/shared/ui/separator";
+import { HighlightText } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 import BackLink from "~/widgets/back-link";
 import { ItemSection } from "~/widgets/item-section";
@@ -40,8 +41,28 @@ export default function EditPick({ pickId }: { pickId: string }) {
 
     if (result.success) {
       revalidatePick();
+      toast(
+        video?.videoTitle ? (
+          <>
+            <HighlightText>{video.videoTitle}</HighlightText> removed
+            successfully.
+          </>
+        ) : (
+          result.message
+        )
+      );
+    } else {
+      toast(
+        video?.videoTitle ? (
+          <>
+            Unable to remove <HighlightText>{video.videoTitle}</HighlightText>.
+          </>
+        ) : (
+          result.message
+        ),
+        video?.videoTitle ? { description: result.message } : {}
+      );
     }
-    toast(result.message);
   }
 
   return (
