@@ -15,6 +15,7 @@ import { Button } from "~/shared/ui/button";
 import { Checkbox } from "~/shared/ui/checkbox";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
@@ -83,11 +84,56 @@ export default function PlaylistSelectionForm({
       });
 
       if (result.success) {
-        toast("Feed has been updated with new playlists.");
+        toast(
+          selectedPlaylists.length === 1 ? (
+            <>
+              <HighlightText>
+                {selectedPlaylists[0].playlistTitle}
+              </HighlightText>{" "}
+              added successfully.
+            </>
+          ) : (
+            `${selectedPlaylists.length} playlists added successfully.`
+          ),
+          selectedPlaylists.length > 1
+            ? {
+                description: selectedPlaylists.map((playlist, index) => (
+                  <span key={playlist.playlistId}>
+                    {index > 0 ? ", " : null}
+                    <HighlightText>{playlist.playlistTitle}</HighlightText>
+                  </span>
+                )),
+              }
+            : {}
+        );
         revalidateFeed();
         resetTempData();
       } else {
-        toast("Something went wrong!");
+        toast(
+          selectedPlaylists.length === 1 ? (
+            <>
+              Unable to add{" "}
+              <HighlightText>
+                {selectedPlaylists[0].playlistTitle}
+              </HighlightText>
+              .
+            </>
+          ) : selectedPlaylists.length > 1 ? (
+            `Unable to add ${selectedPlaylists.length} playlists.`
+          ) : (
+            "Something went wrong!"
+          ),
+          selectedPlaylists.length > 1
+            ? {
+                description: selectedPlaylists.map((playlist, index) => (
+                  <span key={playlist.playlistId}>
+                    {index > 0 ? ", " : null}
+                    <HighlightText>{playlist.playlistTitle}</HighlightText>
+                  </span>
+                )),
+              }
+            : {}
+        );
       }
       setIsDialogOpen(false);
     } catch (err) {

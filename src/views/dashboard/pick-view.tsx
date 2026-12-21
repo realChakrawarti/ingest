@@ -1,11 +1,12 @@
 import { ArchiveIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast-manager";
 import useSWR from "swr";
 
 import appConfig from "~/shared/app-config";
 import fetchApi from "~/shared/lib/api/fetch";
 import { Badge } from "~/shared/ui/badge";
+import { HighlightText } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 import { getTimeDifference } from "~/shared/utils/time-diff";
 
@@ -30,8 +31,33 @@ export default function PickView() {
         const result = await fetchApi(`/picks/${pickId}/delete`, {
           method: "DELETE",
         });
-        mutate();
-        toast(result.message);
+        const pickTitle = picks?.data?.find(
+          (pick: { id: string; title: string }) => pick.id === pickId
+        )?.title;
+
+        if (result.success) {
+          mutate();
+          toast(
+            pickTitle ? (
+              <>
+                <HighlightText>{pickTitle}</HighlightText> deleted successfully.
+              </>
+            ) : (
+              result.message
+            )
+          );
+        } else {
+          toast(
+            pickTitle ? (
+              <>
+                Unable to delete <HighlightText>{pickTitle}</HighlightText>.
+              </>
+            ) : (
+              result.message
+            ),
+            pickTitle ? { description: result.message } : {}
+          );
+        }
       } catch (err) {
         Log.fail(err);
       }

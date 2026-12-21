@@ -80,7 +80,7 @@ export async function DELETE(request: NextRequest, ctx: ContextParams) {
     try {
       await deletePlaylist(userId, feedId, data);
       revalidatePath(`/f/${feedId}`);
-      return NxResponse.success("Playlist deleted successfully.", {}, 200);
+      return NxResponse.success("Playlist removed successfully.", {}, 200);
     } catch (err) {
       Log.fail(err);
       return NxResponse.fail(

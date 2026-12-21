@@ -27,6 +27,7 @@ import {
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
@@ -115,11 +116,51 @@ export default function AddPodcastDialog({
       });
 
       if (result.success) {
-        toast("Feed has been updated with new podcasts.");
+        toast(
+          selectedPodcasts.length === 1 ? (
+            <>
+              <HighlightText>{selectedPodcasts[0].podcastTitle}</HighlightText>{" "}
+              added successfully.
+            </>
+          ) : (
+            `${selectedPodcasts.length} podcasts added successfully.`
+          ),
+          selectedPodcasts.length > 1
+            ? {
+                description: selectedPodcasts.map((podcast, index) => (
+                  <span key={podcast.podcastId}>
+                    {index > 0 ? ", " : null}
+                    <HighlightText>{podcast.podcastTitle}</HighlightText>
+                  </span>
+                )),
+              }
+            : {}
+        );
         revalidateFeed();
         resetTempData();
       } else {
-        toast("Something went wrong!");
+        toast(
+          selectedPodcasts.length === 1 ? (
+            <>
+              Unable to add{" "}
+              <HighlightText>{selectedPodcasts[0].podcastTitle}</HighlightText>.
+            </>
+          ) : selectedPodcasts.length > 1 ? (
+            `Unable to add ${selectedPodcasts.length} podcasts.`
+          ) : (
+            "Something went wrong!"
+          ),
+          selectedPodcasts.length > 1
+            ? {
+                description: selectedPodcasts.map((podcast, index) => (
+                  <span key={podcast.podcastId}>
+                    {index > 0 ? ", " : null}
+                    <HighlightText>{podcast.podcastTitle}</HighlightText>
+                  </span>
+                )),
+              }
+            : {}
+        );
       }
       setSearchInput("");
       await mutate(undefined); // Clear the data

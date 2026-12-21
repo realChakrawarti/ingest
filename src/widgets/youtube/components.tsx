@@ -10,7 +10,6 @@ import {
 
 import { useLiveQuery } from "dexie-react-hooks";
 import Linkify from "linkify-react";
-import { toast } from "~/shared/ui/toast-manager";
 
 import type { ZVideoMetadataCompatible } from "~/entities/feeds/models";
 
@@ -27,6 +26,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "~/shared/ui/sheet";
+import { HighlightText } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import { cn } from "~/shared/utils/tailwind-merge";
 import { getTimeDifference } from "~/shared/utils/time-diff";
 
@@ -118,8 +119,7 @@ function DescriptionSheet({
             className="font-outfit text-sm whitespace-pre-wrap"
             as="pre"
             options={{
-              className:
-                "cursor-pointer text-primary hover:text-primary/70",
+              className: "cursor-pointer text-primary hover:text-primary/70",
               rel: "noopener noreferrer external",
               target: "_blank",
             }}
@@ -132,18 +132,39 @@ function DescriptionSheet({
   );
 }
 
-function CopyLink({ videoId }: Pick<ZVideoMetadataCompatible, "videoId">) {
+function CopyLink({
+  videoId,
+  videoTitle,
+}: Pick<ZVideoMetadataCompatible, "videoId"> &
+  Partial<Pick<ZVideoMetadataCompatible, "videoTitle">>) {
   const isMobile = useIsMobile();
   function copyLink(id: string) {
     navigator.clipboard
       .writeText(`https://www.youtube.com/watch?v=${id}`)
       .then(() => {
-        toast("Link copied", {
-          description: "The video link has been copied to your clipboard.",
-        });
+        toast(
+          videoTitle ? (
+            <>
+              <HighlightText>{videoTitle}</HighlightText> link copied.
+            </>
+          ) : (
+            "Link copied"
+          ),
+          {
+            description: "The video link has been copied to your clipboard.",
+          }
+        );
       })
       .catch(() => {
-        toast("Unable to access clipboard. Please copy manually.");
+        toast(
+          videoTitle ? (
+            <>
+              Unable to copy <HighlightText>{videoTitle}</HighlightText> link.
+            </>
+          ) : (
+            "Unable to access clipboard. Please copy manually."
+          )
+        );
       });
   }
   return (
@@ -180,10 +201,28 @@ function WatchLater({ addWatchLater, videoData }: WatchLaterProps) {
     }
 
     if (checkIfExists(existingVideos, videoData.videoId)) {
-      toast("Video already added.");
+      toast(
+        videoData.videoTitle ? (
+          <>
+            <HighlightText>{videoData.videoTitle}</HighlightText> is already in
+            watch later.
+          </>
+        ) : (
+          "Video is already in watch later."
+        )
+      );
     } else {
       await indexedDB["watch-later"].add(videoData);
-      toast(`"${videoData.videoTitle}" added to watch later.`);
+      toast(
+        videoData.videoTitle ? (
+          <>
+            <HighlightText>{videoData.videoTitle}</HighlightText> added to watch
+            later.
+          </>
+        ) : (
+          "Video added to watch later."
+        )
+      );
     }
   }
 
@@ -208,11 +247,21 @@ function WatchLater({ addWatchLater, videoData }: WatchLaterProps) {
 function RemoveWatchLater({
   removeWatchLater,
   videoId,
+  videoTitle,
 }: Pick<YouTubeCardOptions, "removeWatchLater"> &
-  Pick<ZVideoMetadataCompatible, "videoId">) {
+  Pick<ZVideoMetadataCompatible, "videoId"> &
+  Partial<Pick<ZVideoMetadataCompatible, "videoTitle">>) {
   async function removeFromWatchLater(videoId: string) {
     await indexedDB["watch-later"].delete(videoId);
-    toast("Video has been removed from watch later.");
+    toast(
+      videoTitle ? (
+        <>
+          <HighlightText>{videoTitle}</HighlightText> removed from watch later.
+        </>
+      ) : (
+        "Video has been removed from watch later."
+      )
+    );
   }
 
   const isMobile = useIsMobile();
@@ -238,10 +287,12 @@ function RemoveWatchLater({
 function DownloadVideo({
   disabled = false,
   videoId,
+  videoTitle,
   cobaltYTInstances,
 }: {
   disabled?: boolean;
   videoId: string;
+  videoTitle?: string;
   cobaltYTInstances: string[];
 }) {
   const isMobile = useIsMobile();
@@ -257,15 +308,25 @@ function DownloadVideo({
     const videoLink = `https://www.youtube.com/watch?v=${id}`;
 
     navigator.clipboard.writeText(videoLink);
-    toast("Video link has copied to the clipboard.", {
-      description: (
-        <p>
-          Opening a valid{" "}
-          <OutLink href={target}>cobalt.tools community instance</OutLink> in a
-          new tab. Please paste the video link there.
-        </p>
+    toast(
+      videoTitle ? (
+        <>
+          <HighlightText>{videoTitle}</HighlightText> link copied to the
+          clipboard.
+        </>
+      ) : (
+        "Video link has copied to the clipboard."
       ),
-    });
+      {
+        description: (
+          <p>
+            Opening a valid{" "}
+            <OutLink href={target}>cobalt.tools community instance</OutLink> in
+            a new tab. Please paste the video link there.
+          </p>
+        ),
+      }
+    );
     setTimeout(() => {
       window.open(target, "_blank", "noopener,noreferrer");
     }, 1500);

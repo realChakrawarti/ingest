@@ -23,6 +23,7 @@ import {
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
 import { Switch } from "~/shared/ui/switch";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 import { getTimeDifference, timeDelta } from "~/shared/utils/time-diff";
 
@@ -67,11 +68,20 @@ export default function UpdateFeedMeta({
     {
       async onError(err) {
         const error = await err.cause;
-        toast(error.message);
+        toast(
+          <>
+            Unable to update <HighlightText>{meta.title}</HighlightText>.{" "}
+            {error.message}
+          </>
+        );
       },
-      onSuccess(data) {
+      onSuccess() {
         revalidateFeed();
-        toast(data.message || "Feed details updated successfully.");
+        toast(
+          <>
+            <HighlightText>{meta.title}</HighlightText> updated successfully.
+          </>
+        );
         setOpen(false);
       },
     }

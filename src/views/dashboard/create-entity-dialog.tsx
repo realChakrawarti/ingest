@@ -19,6 +19,7 @@ import {
 import { Input } from "~/shared/ui/input";
 import { Label } from "~/shared/ui/label";
 import { Switch } from "~/shared/ui/switch";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 
 import { useMetaValidate } from "~/widgets/use-meta-validate";
@@ -67,11 +68,20 @@ export default function CreateEntityDialog({
     {
       async onError(err) {
         const error = await err.cause;
-        toast(error.message || failureMessage);
+        toast(
+          <>
+            Unable to create <HighlightText>{meta.title}</HighlightText>.{" "}
+            {error.message || failureMessage}
+          </>
+        );
       },
-      onSuccess(data) {
+      onSuccess() {
         revalidate();
-        toast(data.message);
+        toast(
+          <>
+            <HighlightText>{meta.title}</HighlightText> created successfully.
+          </>
+        );
         resetState();
         setOpen(false);
         triggerConfetti();

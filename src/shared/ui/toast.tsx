@@ -12,11 +12,9 @@ import {
 
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 
-import { toastManager } from "~/shared/ui/toast-manager";
-
 import { Button } from "~/shared/ui/button";
+import { toastManager } from "~/shared/ui/toast-manager";
 import { cn } from "~/shared/utils/tailwind-merge";
-
 
 function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
   return (
@@ -77,6 +75,16 @@ function ToastDescription({
     <ToastPrimitive.Description
       data-slot="toast-description"
       className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function HighlightText({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="toast-highlight-text"
+      className={cn("text-primary", className)}
       {...props}
     />
   );
@@ -190,6 +198,7 @@ function Toaster({
 }
 
 export {
+  HighlightText,
   Toaster,
   Toast,
   ToastAction,
