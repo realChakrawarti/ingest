@@ -25,7 +25,7 @@ export async function DELETE(request: NextRequest, ctx: ContextParams) {
   if (success) {
     await deleteChannel(userId, feedId, data);
     revalidatePath(`/f/${feedId}`);
-    return NxResponse.success("Channel deleted successfully.", {}, 200);
+    return NxResponse.success("Channel removed successfully.", {}, 200);
   }
   return NxResponse.fail(
     "Invalid data provided.",

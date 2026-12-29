@@ -106,10 +106,11 @@ export default function ShowCardOption({
               {markWatched && video?.videoAvailability === "none" ? (
                 <MarkedWatched video={video} />
               ) : null}
-              <CopyLink videoId={video.videoId} />
+              <CopyLink videoId={video.videoId} videoTitle={video.videoTitle} />
               <WatchLater addWatchLater={addWatchLater} videoData={video} />
               <RemoveWatchLater
                 videoId={video.videoId}
+                videoTitle={video.videoTitle}
                 removeWatchLater={removeWatchLater}
               />
               {video?.videoAvailability === "none" ? (
@@ -117,6 +118,7 @@ export default function ShowCardOption({
                   disabled={!cobaltYTInstances?.youtube?.length}
                   cobaltYTInstances={cobaltYTInstances?.youtube ?? []}
                   videoId={video.videoId}
+                  videoTitle={video.videoTitle}
                 />
               ) : null}
             </div>
@@ -145,10 +147,11 @@ export default function ShowCardOption({
             {markWatched && video?.videoAvailability === "none" ? (
               <MarkedWatched video={video} />
             ) : null}
-            <CopyLink videoId={video.videoId} />
+            <CopyLink videoId={video.videoId} videoTitle={video.videoTitle} />
             <WatchLater addWatchLater={addWatchLater} videoData={video} />
             <RemoveWatchLater
               videoId={video.videoId}
+              videoTitle={video.videoTitle}
               removeWatchLater={removeWatchLater}
             />
             {video?.videoAvailability === "none" ? (
@@ -156,6 +159,7 @@ export default function ShowCardOption({
                 disabled={!cobaltYTInstances?.youtube?.length}
                 cobaltYTInstances={cobaltYTInstances?.youtube ?? []}
                 videoId={video.videoId}
+                videoTitle={video.videoTitle}
               />
             ) : null}
           </PopoverContent>

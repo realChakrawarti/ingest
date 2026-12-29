@@ -26,6 +26,7 @@ import {
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
 import { Separator } from "~/shared/ui/separator";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 import formatLargeNumber from "~/shared/utils/format-large-number";
 import formatRedditImageLink from "~/shared/utils/format-reddit-image-link";
@@ -108,11 +109,56 @@ export default function AddSubredditDialog({
       });
 
       if (result.success) {
-        toast("Feed has been updated with new subreddits.");
+        toast(
+          selectedSubreddits.length === 1 ? (
+            <>
+              <HighlightText>
+                r/{selectedSubreddits[0].subredditName}
+              </HighlightText>{" "}
+              added successfully.
+            </>
+          ) : (
+            `${selectedSubreddits.length} subreddits added successfully.`
+          ),
+          selectedSubreddits.length > 1
+            ? {
+                description: selectedSubreddits.map((subreddit, index) => (
+                  <span key={subreddit.subredditId}>
+                    {index > 0 ? ", " : null}
+                    <HighlightText>r/{subreddit.subredditName}</HighlightText>
+                  </span>
+                )),
+              }
+            : {}
+        );
         revalidateFeed();
         resetTempData();
       } else {
-        toast("Something went wrong!");
+        toast(
+          selectedSubreddits.length === 1 ? (
+            <>
+              Unable to add{" "}
+              <HighlightText>
+                r/{selectedSubreddits[0].subredditName}
+              </HighlightText>
+              .
+            </>
+          ) : selectedSubreddits.length > 1 ? (
+            `Unable to add ${selectedSubreddits.length} subreddits.`
+          ) : (
+            "Something went wrong!"
+          ),
+          selectedSubreddits.length > 1
+            ? {
+                description: selectedSubreddits.map((subreddit, index) => (
+                  <span key={subreddit.subredditId}>
+                    {index > 0 ? ", " : null}
+                    <HighlightText>r/{subreddit.subredditName}</HighlightText>
+                  </span>
+                )),
+              }
+            : {}
+        );
       }
       setSearchInput("");
       await mutate(undefined); // Clear the data

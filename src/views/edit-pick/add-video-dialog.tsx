@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "~/shared/ui/dialog";
 import { Input } from "~/shared/ui/input";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 import Log from "~/shared/utils/terminal-logger";
 
@@ -78,9 +79,30 @@ export default function AddVideoDialog({
         method: "PATCH",
       });
 
+      const videoTitle = result.data?.videoTitle;
+
       if (resultAdd.success) {
-        toast(resultAdd.message);
+        toast(
+          videoTitle ? (
+            <>
+              <HighlightText>{videoTitle}</HighlightText> added successfully.
+            </>
+          ) : (
+            resultAdd.message
+          )
+        );
         revalidatePick();
+      } else {
+        toast(
+          videoTitle ? (
+            <>
+              Unable to add <HighlightText>{videoTitle}</HighlightText>.
+            </>
+          ) : (
+            resultAdd.message
+          ),
+          videoTitle ? { description: resultAdd.message } : {}
+        );
       }
 
       setVideoLink({

@@ -14,6 +14,7 @@ import type {
 
 import fetchApi from "~/shared/lib/api/fetch";
 import type { ApiResponse } from "~/shared/lib/next/nx-response";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 
 import useFeedStore from "~/stores/feed-store";
@@ -100,7 +101,7 @@ export function useFeedItemDeletion({
   async function deleteItem(
     endpoint: "channel" | "playlist" | "podcast" | "subreddit",
     item: unknown,
-    successMessage: string
+    itemName: string
   ) {
     const result = await fetchApi(`/feeds/${feedId}/${endpoint}`, {
       body: JSON.stringify(item),
@@ -108,10 +109,18 @@ export function useFeedItemDeletion({
     });
 
     if (result.success) {
-      toast(successMessage);
+      toast(
+        <>
+          <HighlightText>{itemName}</HighlightText> removed successfully.
+        </>
+      );
       revalidateFeed();
     } else {
-      toast("Something went wrong.");
+      toast(
+        <>
+          Unable to remove <HighlightText>{itemName}</HighlightText>.
+        </>
+      );
     }
   }
 
@@ -124,11 +133,7 @@ export function useFeedItemDeletion({
       return;
     }
 
-    await deleteItem(
-      "channel",
-      channel,
-      `${channel.channelTitle}'s channel deleted from the feed.`
-    );
+    await deleteItem("channel", channel, channel.channelTitle);
   }
 
   async function handleDeleteSavedPlaylist(id: string) {
@@ -140,11 +145,7 @@ export function useFeedItemDeletion({
       return;
     }
 
-    await deleteItem(
-      "playlist",
-      playlist,
-      `${playlist.playlistTitle}'s playlist deleted from the feed.`
-    );
+    await deleteItem("playlist", playlist, playlist.playlistTitle);
   }
 
   async function handleDeleteSavedPodcast(id: number) {
@@ -156,11 +157,7 @@ export function useFeedItemDeletion({
       return;
     }
 
-    await deleteItem(
-      "podcast",
-      podcast,
-      `${podcast.podcastTitle}'s podcast deleted from the feed.`
-    );
+    await deleteItem("podcast", podcast, podcast.podcastTitle);
   }
 
   async function handleDeleteSavedSubreddit(id: string) {
@@ -172,11 +169,7 @@ export function useFeedItemDeletion({
       return;
     }
 
-    await deleteItem(
-      "subreddit",
-      subreddit,
-      `${subreddit.subredditTitle} subreddit deleted from the feed.`
-    );
+    await deleteItem("subreddit", subreddit, subreddit.subredditTitle);
   }
 
   return {

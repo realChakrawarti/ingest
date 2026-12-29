@@ -10,8 +10,6 @@ import {
   Trash2,
 } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast-manager";
-
 import appConfig from "~/shared/app-config";
 import { Badge } from "~/shared/ui/badge";
 import { Button } from "~/shared/ui/button";
@@ -32,21 +30,35 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/shared/ui/dialog";
+import { HighlightText } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 import { cn } from "~/shared/utils/tailwind-merge";
 
 import JustTip from "~/widgets/just-the-tip";
 
-function CopyButton({ id, type }: { id: string; type: "feed" | "pick" }) {
+function CopyButton({
+  id,
+  title,
+  type,
+}: {
+  id: string;
+  title: string;
+  type: "feed" | "pick";
+}) {
   const [copied, setCopied] = useState(false);
 
   const copyToClipboard = () => {
     const exploreType = type === "feed" ? "f" : "p";
-    const exploreName = type === "feed" ? "Feed" : "Pick";
     navigator.clipboard
       .writeText(`${appConfig.url}/${exploreType}/${id}`)
       .then(() => {
         setCopied(true);
-        toast(`${exploreName} link has been copied to your clipboard.`);
+        toast(
+          <>
+            <HighlightText>{title}</HighlightText> link has been copied to your
+            clipboard.
+          </>
+        );
         setTimeout(() => setCopied(false), 2000);
       });
   };
@@ -130,7 +142,7 @@ export default function ItemCard({
             <span className="max-w-25 truncate">{lastUpdated}</span>
           </div>
           <div className="flex shrink-0 gap-1">
-            <CopyButton id={id} type={type} />
+            <CopyButton id={id} title={title} type={type} />
             <DeleteModal handleDelete={() => onDelete(id)}>
               <Button
                 variant="ghost"

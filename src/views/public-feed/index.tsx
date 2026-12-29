@@ -90,7 +90,7 @@ export default async function PubliFeed({
   return (
     <>
       <PopupPlayer />
-      <NextUpdateToast nextUpdate={nextUpdate} />
+      <NextUpdateToast feedTitle={feedTitle} nextUpdate={nextUpdate} />
       <PublicMainContainer className="mb-18 space-y-4">
         <PublicHeaderTitle>
           <div className="relative px-2 py-1">

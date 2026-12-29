@@ -81,7 +81,7 @@ export async function DELETE(request: NextRequest, ctx: ContextParams) {
     try {
       await deleteSubreddit(userId, feedId, data);
       revalidatePath(`/f/${feedId}`);
-      return NxResponse.success("Subreddit deleted successfully.", {}, 200);
+      return NxResponse.success("Subreddit removed successfully.", {}, 200);
     } catch (err) {
       Log.fail(err);
       return NxResponse.fail(

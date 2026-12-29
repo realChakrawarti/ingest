@@ -6,6 +6,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 
 import { indexedDB } from "~/shared/lib/api/dexie";
 import { Button } from "~/shared/ui/button";
+import { HighlightText } from "~/shared/ui/toast";
 import { toast } from "~/shared/ui/toast-manager";
 
 export default function AddToFavorites({
@@ -23,7 +24,11 @@ export default function AddToFavorites({
 
   const togglePinned = async () => {
     if (isPinned) {
-      toast("Feed unpinned.");
+      toast(
+        <>
+          <HighlightText>{feedTitle}</HighlightText> unpinned successfully.
+        </>
+      );
 
       await indexedDB["favorites"].delete(feedId);
     } else {
@@ -33,7 +38,11 @@ export default function AddToFavorites({
         title: feedTitle,
       };
       await indexedDB["favorites"].add(pinnedFeed);
-      toast("Feed pinned.");
+      toast(
+        <>
+          <HighlightText>{feedTitle}</HighlightText> pinned successfully.
+        </>
+      );
     }
   };
 

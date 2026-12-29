@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { CopyIcon, ShareIcon } from "lucide-react";
 
-import { toast } from "~/shared/ui/toast-manager";
-
 import appConfig from "~/shared/app-config";
 import { Button } from "~/shared/ui/button";
+import { HighlightText } from "~/shared/ui/toast";
+import { toast } from "~/shared/ui/toast-manager";
 
 type ShareFeedProps = {
   feedId: string;
@@ -30,9 +30,14 @@ export default function ShareFeed({
 
   const copyLink = () => {
     window.navigator.clipboard.writeText(shareData.url);
-    toast("Link copied", {
-      description: "The feed link has been copied to your clipboard.",
-    });
+    toast(
+      <>
+        <HighlightText>{feedTitle}</HighlightText> link copied.
+      </>,
+      {
+        description: "The feed link has been copied to your clipboard.",
+      }
+    );
   };
 
   const shareLink = async () => {
@@ -40,10 +45,19 @@ export default function ShareFeed({
       await window.navigator.share(shareData);
     } catch (err) {
       if (err instanceof Error) {
-        return toast(err.message);
+        return toast(
+          <>
+            Unable to share <HighlightText>{feedTitle}</HighlightText>.{" "}
+            {err.message}
+          </>
+        );
       }
 
-      return toast("Something went wrong!");
+      return toast(
+        <>
+          Unable to share <HighlightText>{feedTitle}</HighlightText>.
+        </>
+      );
     }
   };
 
