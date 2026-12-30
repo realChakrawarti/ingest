@@ -64,6 +64,9 @@ export async function proxy(request: NextRequest) {
   });
 }
 
+// NOTE: /admin and /api/admin/* are deliberately NOT matched — the admin
+// console authenticates via ADMIN_AUTHORIZATION_CODE (see .changes/admin-route.md),
+// not Firebase session cookies.
 export const config = {
   matcher: [
     // Views

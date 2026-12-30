@@ -4,8 +4,16 @@ const Invalid = {
   INVALID_METADATA_UPDATE: "INVALID_METADATA_UPDATE",
 } as const;
 
+const Admin = {
+  ADMIN_FETCH_FAILED: "ADMIN_FETCH_FAILED",
+  ADMIN_UPDATE_FAILED: "ADMIN_UPDATE_FAILED",
+  ADMIN_DELETE_FAILED: "ADMIN_DELETE_FAILED",
+  ADMIN_INVALID_TYPE: "ADMIN_INVALID_TYPE",
+} as const;
+
 const Unauthorized = {
   AUTHENTICATION_FAILED: "AUTHENTICATION_FAILED",
+  ADMIN_UNAUTHORIZED: "ADMIN_UNAUTHORIZED",
 } as const;
 
 const Get = {
@@ -21,6 +29,7 @@ const AppErrorCodes = {
   ...Invalid,
   ...Get,
   ...Unauthorized,
+  ...Admin,
 };
 
 export default AppErrorCodes;

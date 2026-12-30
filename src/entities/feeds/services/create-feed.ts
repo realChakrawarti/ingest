@@ -27,6 +27,7 @@ export async function createFeed(
 
     // Add a doc to feed collection
     batch.set(feedRef, {
+      createdAt: Timestamp.now(),
       data: {
         totalPosts: 0,
         totalVideos: 0,
