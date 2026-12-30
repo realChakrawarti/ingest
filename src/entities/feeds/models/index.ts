@@ -163,6 +163,7 @@ const FeedSubredditPostSchema = z.object({
 });
 
 const FeedDocumentSchema = FeedMetaSchema.extend({
+  createdAt: TimestampSchema.optional(),
   data: z.object({
     posts: z.array(FeedSubredditPostSchema).optional(),
     podcasts: z.array(FeedPodcastItemSchema).optional(),

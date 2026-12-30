@@ -28,6 +28,7 @@ export async function createPick(
 
     // Add a doc to pick collection
     batch.set(pickRef, {
+      createdAt: Timestamp.now(),
       data: {
         totalVideos: 0,
         updatedAt: Timestamp.fromDate(new Date(0)),

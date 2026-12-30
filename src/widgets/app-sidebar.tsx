@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Archive,
-  BookOpen,
   Clock8,
   History,
   HomeIcon,
   LayoutDashboard,
+  Lock,
   PinIcon,
 } from "lucide-react";
 
@@ -16,6 +15,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 
 import { useAuth } from "~/features/auth/context-provider";
 
+import { AppIcons } from "~/shared/icons";
 import { indexedDB } from "~/shared/lib/api/dexie";
 import { Button } from "~/shared/ui/button";
 import { Separator } from "~/shared/ui/separator";
@@ -36,6 +36,8 @@ import {
 } from "~/shared/ui/sidebar";
 import { cn } from "~/shared/utils/tailwind-merge";
 
+import { useAdminSession } from "~/views/admin/use-admin-session";
+
 import Feedback from "./feedback";
 import ThemeToggle from "./theme-toggle";
 import UserGroup from "./user-group";
@@ -46,6 +48,8 @@ export default function AppSidebar() {
     <Sidebar className="border-r">
       <SidebarContent>
         <UserGroup />
+        <AdminGroup />
+        <Separator />
         <ExploreGroup />
         <Separator />
         <LocalGroup />
@@ -120,13 +124,13 @@ function ExploreGroup() {
 
   const exploreItems = [
     {
-      icon: BookOpen,
+      icon: AppIcons.feed,
       label: "Feeds",
       path: "/explore/feeds",
       shortPath: "/f/",
     },
     {
-      icon: Archive,
+      icon: AppIcons.pick,
       label: "Picks",
       path: "/explore/picks",
       shortPath: "/p/",
@@ -240,6 +244,51 @@ function ExploreGroup() {
               </SidebarMenuItem>
             );
           })}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
+}
+function AdminGroup() {
+  const { unlocked } = useAdminSession();
+  const { setOpenMobile } = useSidebar();
+  const pathname = usePathname();
+
+  // Only visible while a valid admin session exists in this tab.
+  if (!unlocked) {
+    return null;
+  }
+
+  return (
+    <SidebarGroup>
+      <SidebarGroupContent>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={() => setOpenMobile(false)}
+              className={cn(
+                "px-0",
+                "data-active:bg-primary/20 dark:data-active:text-white",
+                "data-open:hover:bg-transparent",
+                "hover:bg-transparent"
+              )}
+              isActive={pathname === "/admin"}
+              render={
+                <Link className="hover-shift" href="/admin">
+                  <Button
+                    variant="ghost"
+                    className={cn(
+                      "w-full justify-start px-2",
+                      "hover:bg-primary/5 hover:text-primary/80"
+                    )}
+                  >
+                    <Lock className="mr-2 h-4 w-4" />
+                    <p className="tracking-wide">Admin</p>
+                  </Button>
+                </Link>
+              }
+            />
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

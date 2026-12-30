@@ -37,6 +37,8 @@ const envVariables = z.object({
   YOUTUBE_API_KEY: z.string(),
   PODCAST_INDEX_AUTH_KEY: z.string(),
   PODCAST_INDEX_SECRET_KEY: z.string(),
+  // Server-only. Gate for the /admin console. Never expose to the client.
+  ADMIN_AUTHORIZATION_CODE: z.string().min(1),
 });
 
 export type EnvType = z.infer<typeof envVariables>;

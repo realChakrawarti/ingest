@@ -40,6 +40,7 @@ const DocumentReferenceSchema = z.custom<DocumentReference<ZUserPickDocument>>(
 const PickVideoSchema = YouTubeVideoMetadataSchema;
 
 export const PickDocumentSchema = z.object({
+  createdAt: TimestampSchema.optional(),
   data: z.object({
     totalVideos: z.number().prefault(0),
     updatedAt: TimestampSchema,
